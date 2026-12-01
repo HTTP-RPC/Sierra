@@ -12,7 +12,7 @@
  * limitations under the License.
  */
 
-package org.httprpc.sierra;
+package org.httprpc.sierra.table;
 
 import javax.swing.table.DefaultTableCellRenderer;
 import java.util.function.Function;

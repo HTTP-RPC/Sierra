@@ -12,7 +12,7 @@
  * limitations under the License.
  */
 
-package org.httprpc.sierra;
+package org.httprpc.sierra.table;
 
 import org.httprpc.kilo.beans.BeanAdapter;
 
@@ -54,7 +54,7 @@ public class BasicTableModel<R> implements TableModel {
      * @param resourceBundle
      * The resource bundle, or {@code null} for no resource bundle.
      */
-    public BasicTableModel(Class<R> type, List<? extends R> rows, List<String> columnNames, ResourceBundle resourceBundle) {
+    public BasicTableModel(Class<R> type, Iterable<? extends R> rows, List<String> columnNames, ResourceBundle resourceBundle) {
         if (type == null) {
             throw new IllegalArgumentException();
         }

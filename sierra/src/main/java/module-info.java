@@ -21,4 +21,5 @@ module org.httprpc.sierra {
 
     exports org.httprpc.sierra;
     exports org.httprpc.sierra.charts;
+    exports org.httprpc.sierra.table;
 }
