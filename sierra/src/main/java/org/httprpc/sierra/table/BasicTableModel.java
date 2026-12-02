@@ -58,13 +58,9 @@ public class BasicTableModel<R> implements TableModel {
      * The row values.
      */
     public BasicTableModel(Class<R> type, List<String> columnNames, Iterable<? extends R> rows) {
-        if (type == null) {
-            throw new IllegalArgumentException();
-        }
-
         properties = BeanAdapter.getProperties(type);
 
-        if (columnNames == null || rows == null) {
+        if (columnNames == null) {
             throw new IllegalArgumentException();
         }
 
