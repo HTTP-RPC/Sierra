@@ -4,7 +4,7 @@
 
 <column-panel spacing="8" padding="8" opaque="true">
     <scroll-pane weight="1">
-        <table name="table" rowSelectionMode="single-selection"/>
+        <table name="table" autoCreateRowSorter="true" rowSelectionMode="single-selection"/>
     </scroll-pane>
 
     <row-panel spacing="8">
