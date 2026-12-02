@@ -13,6 +13,6 @@
  */
 
 /**
- * Contains classes for simplifying development of Java Swing applications.
+ * Contains classes for simplifying development of Swing applications.
  */
 package org.httprpc.sierra;
