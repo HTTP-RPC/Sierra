@@ -30,10 +30,10 @@ import static org.httprpc.kilo.util.Collections.*;
 public class BasicTableModelTest extends JFrame implements Runnable {
     public static class Row {
         private String a;
-        private double b;
-        private boolean c;
+        private Double b;
+        private Boolean c;
 
-        public Row(String a, double b) {
+        public Row(String a, Double b) {
             this.a = a;
             this.b = b;
 
@@ -48,19 +48,19 @@ public class BasicTableModelTest extends JFrame implements Runnable {
             this.a = a;
         }
 
-        public double getB() {
+        public Double getB() {
             return b;
         }
 
-        public void setB(double b) {
+        public void setB(Double b) {
             this.b = b;
         }
 
-        public boolean isC() {
+        public Boolean isC() {
             return c;
         }
 
-        public void setC(boolean c) {
+        public void setC(Boolean c) {
             this.c = c;
         }
     }
@@ -115,11 +115,21 @@ public class BasicTableModelTest extends JFrame implements Runnable {
     }
 
     private void addRow() {
-        tableModel.insertRow(tableModel.getRowCount(), new Row("", 0.0));
+        var n = tableModel.getRowCount();
+
+        tableModel.insertRow(n, new Row("Zero", 0.0));
+
+        var i = table.convertRowIndexToView(n);
+
+        table.setRowSelectionInterval(i, i);
+
+        if (table.editCellAt(i, 0)) {
+            table.getEditorComponent().requestFocus();
+        }
     }
 
     private void removeSelectedRow() {
-        tableModel.deleteRow(table.getSelectedRow());
+        tableModel.deleteRow(table.convertRowIndexToModel(table.getSelectedRow()));
     }
 
     public static void main(String[] args) {
