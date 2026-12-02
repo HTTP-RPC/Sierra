@@ -198,9 +198,13 @@ public class TiingoTest extends JFrame implements Runnable {
     private void updateHistoricalPricing(List<AssetPricing> historicalPricing) {
         historicalPricing.sort(Comparator.comparing(AssetPricing::getDate).reversed());
 
-        historicalPricingTable.setModel(new BasicTableModel<>(AssetPricing.class, historicalPricing,
+        var tableModel = new BasicTableModel<>(AssetPricing.class,
             listOf("date", "open", "high", "low", "close", "volume"),
-            resourceBundle));
+            historicalPricing);
+
+        tableModel.setResourceBundle(resourceBundle);
+
+        historicalPricingTable.setModel(tableModel);
 
         var columnModel = historicalPricingTable.getColumnModel();
 

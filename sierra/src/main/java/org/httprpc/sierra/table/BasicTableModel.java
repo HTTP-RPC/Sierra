@@ -16,8 +16,10 @@ package org.httprpc.sierra.table;
 
 import org.httprpc.kilo.beans.BeanAdapter;
 
+import javax.swing.event.TableModelEvent;
 import javax.swing.event.TableModelListener;
 import javax.swing.table.TableModel;
+import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
 import java.util.ResourceBundle;
@@ -34,10 +36,14 @@ import static org.httprpc.kilo.util.Iterables.*;
 public class BasicTableModel<R> implements TableModel {
     private Map<String, BeanAdapter.Property> properties;
 
-    private List<BeanAdapter> rows;
     private List<String> columnNames;
+    private List<BeanAdapter> rows;
 
-    private ResourceBundle resourceBundle;
+    private ResourceBundle resourceBundle = null;
+
+    private boolean editable = false;
+
+    private List<TableModelListener> tableModelListeners = new LinkedList<>();
 
     /**
      * Constructs a new basic table model.
@@ -45,30 +51,66 @@ public class BasicTableModel<R> implements TableModel {
      * @param type
      * The row type.
      *
-     * @param rows
-     * The row values.
-     *
      * @param columnNames
      * The column names.
      *
-     * @param resourceBundle
-     * The resource bundle, or {@code null} for no resource bundle.
+     * @param rows
+     * The row values.
      */
-    public BasicTableModel(Class<R> type, Iterable<? extends R> rows, List<String> columnNames, ResourceBundle resourceBundle) {
+    public BasicTableModel(Class<R> type, List<String> columnNames, Iterable<? extends R> rows) {
         if (type == null) {
             throw new IllegalArgumentException();
         }
 
         properties = BeanAdapter.getProperties(type);
 
-        if (rows == null || columnNames == null) {
+        if (columnNames == null || rows == null) {
             throw new IllegalArgumentException();
         }
 
-        this.rows = listOf(mapAll(rows, BeanAdapter::new));
         this.columnNames = columnNames;
+        this.rows = listOf(mapAll(rows, BeanAdapter::new));
+    }
 
+    /**
+     * Returns the resource bundle.
+     *
+     * @return
+     * The resource bundle, or {@code null} if a resource bundle has not been
+     * set.
+     */
+    public ResourceBundle getResourceBundle() {
+        return resourceBundle;
+    }
+
+    /**
+     * Sets the resource bundle.
+     *
+     * @param resourceBundle
+     * The resource bundle, or {@code null} for no resource bundle.
+     */
+    public void setResourceBundle(ResourceBundle resourceBundle) {
         this.resourceBundle = resourceBundle;
+    }
+
+    /**
+     * Indicates that the model is editable.
+     *
+     * @return
+     * {@code true} if the model is editable; {@code false}, otherwise.
+     */
+    public boolean isEditable() {
+        return editable;
+    }
+
+    /**
+     * Toggles editability.
+     *
+     * @param editable
+     * {@code true} to enable editing; {@code false} to disable it.
+     */
+    public void setEditable(boolean editable) {
+        this.editable = editable;
     }
 
     /**
@@ -109,7 +151,7 @@ public class BasicTableModel<R> implements TableModel {
 
     @Override
     public boolean isCellEditable(int rowIndex, int columnIndex) {
-        return false;
+        return editable && properties.get(columnNames.get(columnIndex)).getMutator() != null;
     }
 
     @Override
@@ -119,16 +161,22 @@ public class BasicTableModel<R> implements TableModel {
 
     @Override
     public void setValueAt(Object value, int rowIndex, int columnIndex) {
-        throw new UnsupportedOperationException();
+        rows.get(rowIndex).put(columnNames.get(columnIndex), value);
+
+        var event = new TableModelEvent(this, rowIndex, rowIndex, columnIndex);
+
+        for (var listener : tableModelListeners) {
+            listener.tableChanged(event);
+        }
     }
 
     @Override
     public void addTableModelListener(TableModelListener listener) {
-        // No-op
+        tableModelListeners.add(listener);
     }
 
     @Override
     public void removeTableModelListener(TableModelListener listener) {
-        // No-op
+        tableModelListeners.remove(listener);
     }
 }
