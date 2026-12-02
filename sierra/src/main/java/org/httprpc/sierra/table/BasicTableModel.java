@@ -120,11 +120,65 @@ public class BasicTableModel<R> implements TableModel {
      * The row index.
      *
      * @return
-     * The row at the given index.
+     * The row value.
      */
     @SuppressWarnings("unchecked")
     public R getRow(int index) {
         return (R)rows.get(index).getBean();
+    }
+
+    /**
+     * Inserts a new row.
+     *
+     * @param index
+     * The row index.
+     *
+     * @param row
+     * The row value.
+     */
+    public void insertRow(int index, R row) {
+        rows.add(index, new BeanAdapter(row));
+
+        var event = new TableModelEvent(this, index, index, TableModelEvent.ALL_COLUMNS, TableModelEvent.INSERT);
+
+        for (var listener : tableModelListeners) {
+            listener.tableChanged(event);
+        }
+    }
+
+    /**
+     * Updates an existing row.
+     *
+     * @param index
+     * The row index.
+     *
+     * @param row
+     * The row value.
+     */
+    public void updateRow(int index, R row) {
+        rows.set(index, new BeanAdapter(row));
+
+        var event = new TableModelEvent(this, index, index, TableModelEvent.ALL_COLUMNS, TableModelEvent.UPDATE);
+
+        for (var listener : tableModelListeners) {
+            listener.tableChanged(event);
+        }
+    }
+
+    /**
+     * Deletes a row.
+     *
+     * @param index
+     * The row index.
+     */
+    public void deleteRow(int index) {
+        rows.remove(index);
+
+        var event = new TableModelEvent(this, index, index, TableModelEvent.ALL_COLUMNS, TableModelEvent.DELETE);
+
+        for (var listener : tableModelListeners) {
+            listener.tableChanged(event);
+        }
     }
 
     @Override
