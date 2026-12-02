@@ -136,11 +136,7 @@ public class BasicTableModel<R> implements TableModel {
     public void insertRow(int index, R row) {
         rows.add(index, new BeanAdapter(row));
 
-        var event = new TableModelEvent(this, index, index, TableModelEvent.ALL_COLUMNS, TableModelEvent.INSERT);
-
-        for (var listener : tableModelListeners) {
-            listener.tableChanged(event);
-        }
+        fireTableChanged(new TableModelEvent(this, index, index, TableModelEvent.ALL_COLUMNS, TableModelEvent.INSERT));
     }
 
     /**
@@ -155,11 +151,7 @@ public class BasicTableModel<R> implements TableModel {
     public void updateRow(int index, R row) {
         rows.set(index, new BeanAdapter(row));
 
-        var event = new TableModelEvent(this, index, index, TableModelEvent.ALL_COLUMNS, TableModelEvent.UPDATE);
-
-        for (var listener : tableModelListeners) {
-            listener.tableChanged(event);
-        }
+        fireTableChanged(new TableModelEvent(this, index, index, TableModelEvent.ALL_COLUMNS, TableModelEvent.UPDATE));
     }
 
     /**
@@ -171,11 +163,7 @@ public class BasicTableModel<R> implements TableModel {
     public void deleteRow(int index) {
         rows.remove(index);
 
-        var event = new TableModelEvent(this, index, index, TableModelEvent.ALL_COLUMNS, TableModelEvent.DELETE);
-
-        for (var listener : tableModelListeners) {
-            listener.tableChanged(event);
-        }
+        fireTableChanged(new TableModelEvent(this, index, index, TableModelEvent.ALL_COLUMNS, TableModelEvent.DELETE));
     }
 
     @Override
@@ -214,11 +202,7 @@ public class BasicTableModel<R> implements TableModel {
     public void setValueAt(Object value, int rowIndex, int columnIndex) {
         rows.get(rowIndex).put(columnNames.get(columnIndex), value);
 
-        var event = new TableModelEvent(this, rowIndex, rowIndex, columnIndex);
-
-        for (var listener : tableModelListeners) {
-            listener.tableChanged(event);
-        }
+        fireTableChanged(new TableModelEvent(this, rowIndex, rowIndex, columnIndex));
     }
 
     /**
@@ -247,11 +231,7 @@ public class BasicTableModel<R> implements TableModel {
 
         rows.sort(comparator);
 
-        var event = new TableModelEvent(this);
-
-        for (var listener : tableModelListeners) {
-            listener.tableChanged(event);
-        }
+        fireTableChanged(new TableModelEvent(this));
     }
 
     @Override
@@ -262,5 +242,11 @@ public class BasicTableModel<R> implements TableModel {
     @Override
     public void removeTableModelListener(TableModelListener listener) {
         tableModelListeners.remove(listener);
+    }
+
+    private void fireTableChanged(TableModelEvent event) {
+        for (var listener : tableModelListeners) {
+            listener.tableChanged(event);
+        }
     }
 }
