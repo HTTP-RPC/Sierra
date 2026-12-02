@@ -19,6 +19,7 @@ import org.httprpc.kilo.beans.BeanAdapter;
 import javax.swing.event.TableModelEvent;
 import javax.swing.event.TableModelListener;
 import javax.swing.table.TableModel;
+import java.util.Comparator;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
@@ -214,6 +215,39 @@ public class BasicTableModel<R> implements TableModel {
         rows.get(rowIndex).put(columnNames.get(columnIndex), value);
 
         var event = new TableModelEvent(this, rowIndex, rowIndex, columnIndex);
+
+        for (var listener : tableModelListeners) {
+            listener.tableChanged(event);
+        }
+    }
+
+    /**
+     * Sorts the table model.
+     *
+     * @param columnName
+     * The name of the column to sort by.
+     */
+    @SuppressWarnings("unchecked")
+    public void sortBy(String columnName, boolean ascending) {
+        if (columnName == null) {
+            throw new IllegalArgumentException();
+        }
+
+        var columnType = properties.get(columnName).getAccessor().getReturnType();
+
+        if (!Comparable.class.isAssignableFrom(columnType)) {
+            throw new IllegalArgumentException();
+        }
+
+        Comparator<BeanAdapter> comparator = Comparator.comparing(row -> (Comparable<Object>)row.get(columnName));
+
+        if (!ascending) {
+            comparator = comparator.reversed();
+        }
+
+        rows.sort(comparator);
+
+        var event = new TableModelEvent(this);
 
         for (var listener : tableModelListeners) {
             listener.tableChanged(event);
