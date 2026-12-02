@@ -19,6 +19,7 @@ import org.httprpc.sierra.Outlet;
 import org.httprpc.sierra.UILoader;
 import org.httprpc.sierra.table.BasicTableModel;
 
+import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JTable;
 import javax.swing.SwingUtilities;
@@ -66,6 +67,11 @@ public class BasicTableModelTest extends JFrame implements Runnable {
 
     private @Outlet JTable table = null;
 
+    private @Outlet JButton addButton = null;
+    private @Outlet JButton removeButton = null;
+
+    private BasicTableModel<Row> tableModel = null;
+
     private static final ResourceBundle resourceBundle = ResourceBundle.getBundle(BasicTableModelTest.class.getName());
 
     private BasicTableModelTest() {
@@ -78,7 +84,12 @@ public class BasicTableModelTest extends JFrame implements Runnable {
     public void run() {
         setContentPane(UILoader.load(this, "BasicTableModelTest.xml", resourceBundle));
 
-        var tableModel = new BasicTableModel<>(Row.class, listOf("a", "b", "c"), listOf(
+        addButton.addActionListener(event -> addRow());
+
+        removeButton.addActionListener(event -> removeSelectedRow());
+        removeButton.setEnabled(false);
+
+        tableModel = new BasicTableModel<>(Row.class, listOf("a", "b", "c"), listOf(
             new Row("One", 1.0),
             new Row("Two", 2.0),
             new Row("Three", 3.0),
@@ -91,8 +102,24 @@ public class BasicTableModelTest extends JFrame implements Runnable {
 
         table.setModel(tableModel);
 
+        table.getSelectionModel().addListSelectionListener(event -> {
+            if (event.getValueIsAdjusting()) {
+                return;
+            }
+
+            removeButton.setEnabled(table.getSelectedRow() != -1);
+        });
+
         setSize(480, 360);
         setVisible(true);
+    }
+
+    private void addRow() {
+        tableModel.insertRow(tableModel.getRowCount(), new Row("", 0.0));
+    }
+
+    private void removeSelectedRow() {
+        tableModel.deleteRow(table.getSelectedRow());
     }
 
     public static void main(String[] args) {

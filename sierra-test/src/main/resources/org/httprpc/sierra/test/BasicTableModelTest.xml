@@ -2,8 +2,14 @@
 
 <!DOCTYPE column-panel SYSTEM "sierra.dtd">
 
-<column-panel padding="8" opaque="true">
+<column-panel spacing="8" padding="8" opaque="true">
     <scroll-pane weight="1">
-        <table name="table"/>
+        <table name="table" rowSelectionMode="single-selection"/>
     </scroll-pane>
+
+    <row-panel spacing="8">
+        <spacer weight="1"/>
+        <button name="addButton" text="add"/>
+        <button name="removeButton" text="remove"/>
+    </row-panel>
 </column-panel>
