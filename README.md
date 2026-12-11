@@ -181,22 +181,24 @@ Image and icon properties are specified via a path relative to the document's ow
 Icon support is currently limited to SVG documents:
 
 ```xml
-<toggle-button name="alignLeftButton"
-    icon="icons/format_align_left_24dp.svg"
-    style="buttonType: toolBarButton"
-    group="alignment"/>
+<label text="Home" icon="icons/home_24dp.svg" opaque="true"
+    horizontalAlignment="center"
+    horizontalTextPosition="center"
+    verticalAlignment="center"
+    verticalTextPosition="bottom"
+    iconTextGap="0"/>
 ```
 
-<img src="README/button-group.png" width="432px"/>
+<img src="README/icon.png" width="292px"/>
 
 Icons automatically adapt to the current theme:
 
-<img src="README/button-group-dark.png" width="432px"/>
+<img src="README/icon-dark.png" width="292px"/>
 
 Custom dimensions can be specified as either _path; size_ or _path; width, height_:
 
 ```
-icon="icons/home_24dp.svg; 48"
+icon="icons/home_24dp.svg; 18"
 ```
 
 ## Title Values
@@ -352,14 +354,16 @@ The "columnSpan" attribute specifies the number of columns a cell will occupy in
 <img src="README/table.png" width="428px"/>
 
 ## Button Groups
-The "group" attribute associates a button with a button group. For example, the following markup creates two radio buttons belonging to the "orientation" group:
+The "group" attribute associates a button with a button group. For example, the following markup creates a toggle button belonging to the "alignment" group:
 
 ```xml
-<radio-button name="leftToRightButton" group="orientation" text="leftToRight"/>
-<radio-button name="rightToLeftButton" group="orientation" text="rightToLeft"/>
+<toggle-button name="alignLeftButton"
+    icon="icons/format_align_left_24dp.svg"
+    style="buttonType: toolBarButton"
+    group="alignment"/>
 ```
 
-<img src="README/orientation.png" width="454px"/>
+<img src="README/button-group.png" width="432px"/>
 
 ## Tabbed Panes
 When used in conjunction with `JTabbedPane`, the "tabTitle" and "tabIcon" attributes can be used to specify a component's tab title and icon, respectively:

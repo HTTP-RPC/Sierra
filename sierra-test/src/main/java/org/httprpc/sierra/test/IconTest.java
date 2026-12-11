@@ -34,7 +34,7 @@ public class IconTest extends JFrame implements Runnable {
     public void run() {
         setContentPane(UILoader.load(this, "IconTest.xml"));
 
-        setSize(240, 180);
+        setSize(180, 120);
         setVisible(true);
     }
 
