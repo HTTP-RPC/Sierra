@@ -53,14 +53,14 @@ public class FormPanel extends GridPanel {
                 var labelBaseline = label.getBaseline(labelSize.width, labelSize.height);
                 var fieldBaseline = field.getBaseline(fieldSize.width, fieldSize.height);
 
-                if (fieldBaseline >= 0) {
-                    var maximumAscent = Math.max(labelBaseline, fieldBaseline);
-                    var maximumDescent = Math.max(labelSize.height - labelBaseline, fieldSize.height - fieldBaseline);
-
-                    totalRowHeight += maximumAscent + maximumDescent;
-                } else {
-                    totalRowHeight += Math.max(labelSize.height, fieldSize.height);
+                if (fieldBaseline < 0) {
+                    throw new UnsupportedOperationException();
                 }
+
+                var maximumAscent = Math.max(labelBaseline, fieldBaseline);
+                var maximumDescent = Math.max(labelSize.height - labelBaseline, fieldSize.height - fieldBaseline);
+
+                totalRowHeight += maximumAscent + maximumDescent;
             }
 
             var preferredWidth = maximumLabelWidth + maximumFieldWidth + horizontalSpacing + insets.left + insets.right;
@@ -104,28 +104,17 @@ public class FormPanel extends GridPanel {
                 var labelBaseline = label.getBaseline(labelSize.width, labelSize.height);
                 var fieldBaseline = field.getBaseline(fieldSize.width, fieldSize.height);
 
-                int labelOffset;
-                int fieldOffset;
-                int rowHeight;
-                if (fieldBaseline >= 0) {
-                    var maximumAscent = Math.max(labelBaseline, fieldBaseline);
-                    var maximumDescent = Math.max(labelSize.height - labelBaseline, fieldSize.height - fieldBaseline);
-
-                    labelOffset = maximumAscent - labelBaseline;
-                    fieldOffset = maximumAscent - fieldBaseline;
-
-                    rowHeight = maximumAscent + maximumDescent;
-                } else {
-                    labelOffset = 0;
-                    fieldOffset = 0;
-
-                    rowHeight = Math.max(labelSize.height, fieldSize.height);
+                if (fieldBaseline < 0) {
+                    throw new UnsupportedOperationException();
                 }
 
-                label.setLocation(insets.left + maximumLabelWidth - labelSize.width, y + labelOffset);
-                field.setLocation(insets.left + maximumLabelWidth + horizontalSpacing, y + fieldOffset);
+                var maximumAscent = Math.max(labelBaseline, fieldBaseline);
+                var maximumDescent = Math.max(labelSize.height - labelBaseline, fieldSize.height - fieldBaseline);
 
-                y += rowHeight + verticalSpacing;
+                label.setLocation(insets.left + maximumLabelWidth - labelSize.width, y + maximumAscent - labelBaseline);
+                field.setLocation(insets.left + maximumLabelWidth + horizontalSpacing, y + maximumAscent - fieldBaseline);
+
+                y += maximumAscent + maximumDescent + verticalSpacing;
             }
         }
     }
