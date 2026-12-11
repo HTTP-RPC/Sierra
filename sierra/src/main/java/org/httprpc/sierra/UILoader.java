@@ -1450,6 +1450,24 @@ public class UILoader {
         });
 
         bind("button", JButton.class, () -> new JButton() {
+            boolean calculatingBaseline = false;
+
+            @Override
+            public String getText() {
+                return calculatingBaseline ? " " : super.getText();
+            }
+
+            @Override
+            public int getBaseline(int width, int height) {
+                calculatingBaseline = true;
+
+                try {
+                    return super.getBaseline(width, height);
+                } finally {
+                    calculatingBaseline = false;
+                }
+            }
+
             @Override
             public Icon getSelectedIcon() {
                 return coalesce(super.getSelectedIcon(), this::getIcon);
