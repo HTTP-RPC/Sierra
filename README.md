@@ -442,19 +442,19 @@ The `MenuButton` component displays a popup menu when pressed:
 
 See [MenuButtonTest.java](sierra-test/src/main/java/org/httprpc/sierra/test/MenuButtonTest.java) for more information.
 
-## Activity Indicators
-The `ActivityIndicator` component shows indeterminate progress:
-
-<img src="README/activity-indicator.png" width="102px"/>
-
-See [ActivityIndicatorTest.java](sierra-test/src/main/java/org/httprpc/sierra/test/ActivityIndicatorTest.java) for more information.
-
 ## Badges
 The `Badge` component displays a small amount of status information:
 
 <img src="README/badge.png" width="338px"/>
 
 See [BadgeTest.java](sierra-test/src/main/java/org/httprpc/sierra/test/BadgeTest.java) for more information.
+
+## Activity Indicators
+The `ActivityIndicator` component shows indeterminate progress:
+
+<img src="README/activity-indicator.png" width="102px"/>
+
+See [ActivityIndicatorTest.java](sierra-test/src/main/java/org/httprpc/sierra/test/ActivityIndicatorTest.java) for more information.
 
 ## Charts
 The `ChartPane` component displays a [chart](charts-reference.md):

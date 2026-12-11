@@ -37,4 +37,9 @@ public class Spacer extends JComponent {
     public Spacer(int size) {
         setPreferredSize(new Dimension(size, size));
     }
+
+    @Override
+    public int getBaseline(int width, int height) {
+        return (height == 0) ? 0 : -1;
+    }
 }
