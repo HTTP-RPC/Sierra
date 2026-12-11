@@ -54,6 +54,16 @@ public class TextPane extends JComponent {
         }
 
         @Override
+        public int getBaseline(JComponent component, int width, int height) {
+            var font = getFont();
+            var fontRenderContext = getFontMetrics(font).getFontRenderContext();
+
+            var lineMetrics = font.getLineMetrics("", fontRenderContext);
+
+            return (int)Math.ceil(lineMetrics.getAscent());
+        }
+
+        @Override
         public void paint(Graphics graphics, JComponent component) {
             paint((Graphics2D)graphics);
         }

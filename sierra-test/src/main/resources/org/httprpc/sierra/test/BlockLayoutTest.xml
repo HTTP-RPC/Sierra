@@ -36,15 +36,15 @@
             <text-pane text="Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur."/>
 
             <column-panel padding="0, 8, 0, 0">
-                <row-panel spacing="4">
+                <row-panel spacing="4" alignToBaseline="true">
                     <text-pane text="•"/>
                     <text-pane text="Excepteur sint occaecat cupidatat non proident" weight="1"/>
                 </row-panel>
-                <row-panel spacing="4">
+                <row-panel spacing="4" alignToBaseline="true">
                     <text-pane text="•"/>
                     <text-pane text="Sunt in culpa qui officia deserunt" weight="1"/>
                 </row-panel>
-                <row-panel spacing="4">
+                <row-panel spacing="4" alignToBaseline="true">
                     <text-pane text="•"/>
                     <text-pane text="Mollit anim id est laborum" weight="1"/>
                 </row-panel>
