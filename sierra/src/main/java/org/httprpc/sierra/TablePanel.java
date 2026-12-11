@@ -64,10 +64,12 @@ public class TablePanel extends GridPanel {
                 if (alignToBaseline) {
                     var baseline = component.getBaseline(preferredSize.width, preferredSize.height);
 
-                    if (baseline >= 0) {
-                        maximumRowAscent = Math.max(maximumRowAscent, baseline);
-                        maximumRowDescent = Math.max(maximumRowDescent, preferredSize.height - baseline);
+                    if (baseline < 0) {
+                        throw new UnsupportedOperationException();
                     }
+
+                    maximumRowAscent = Math.max(maximumRowAscent, baseline);
+                    maximumRowDescent = Math.max(maximumRowDescent, preferredSize.height - baseline);
                 } else {
                     rowHeight = Math.max(rowHeight, preferredSize.height);
                 }
@@ -147,10 +149,12 @@ public class TablePanel extends GridPanel {
                 if (alignToBaseline) {
                     var baseline = component.getBaseline(preferredSize.width, preferredSize.height);
 
-                    if (baseline >= 0) {
-                        maximumRowAscent = Math.max(maximumRowAscent, baseline);
-                        maximumRowDescent = Math.max(maximumRowDescent, preferredSize.height - baseline);
+                    if (baseline < 0) {
+                        throw new UnsupportedOperationException();
                     }
+
+                    maximumRowAscent = Math.max(maximumRowAscent, baseline);
+                    maximumRowDescent = Math.max(maximumRowDescent, preferredSize.height - baseline);
                 } else {
                     rowHeight = Math.max(rowHeight, preferredSize.height);
                 }
@@ -212,11 +216,11 @@ public class TablePanel extends GridPanel {
                 if (alignToBaseline) {
                     var baseline = component.getBaseline(component.getWidth(), component.getHeight());
 
-                    if (baseline >= 0) {
-                        component.setLocation(x, y + (rowBaselines.get(rowIndex) - baseline));
-                    } else {
-                        component.setLocation(x, y + (rowHeights.get(rowIndex) - component.getHeight()) / 2);
+                    if (baseline < 0) {
+                        throw new UnsupportedOperationException();
                     }
+
+                    component.setLocation(x, y + (rowBaselines.get(rowIndex) - baseline));
                 } else {
                     component.setLocation(x, y);
                 }
