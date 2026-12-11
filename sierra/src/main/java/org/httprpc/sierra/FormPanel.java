@@ -53,7 +53,7 @@ public class FormPanel extends GridPanel {
                 var labelBaseline = label.getBaseline(labelSize.width, labelSize.height);
                 var fieldBaseline = field.getBaseline(fieldSize.width, fieldSize.height);
 
-                if (fieldBaseline < 0) {
+                if (!label.getText().isEmpty() && fieldBaseline < 0) {
                     throw new UnsupportedOperationException();
                 }
 
@@ -104,7 +104,7 @@ public class FormPanel extends GridPanel {
                 var labelBaseline = label.getBaseline(labelSize.width, labelSize.height);
                 var fieldBaseline = field.getBaseline(fieldSize.width, fieldSize.height);
 
-                if (fieldBaseline < 0) {
+                if (!label.getText().isEmpty() && fieldBaseline < 0) {
                     throw new UnsupportedOperationException();
                 }
 

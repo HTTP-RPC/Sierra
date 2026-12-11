@@ -8,7 +8,7 @@
 
     <spacer height="4"/>
 
-    <row-panel spacing="8" alignToBaseline="true">
+    <row-panel spacing="8">
         <button name="submitButton" text="Submit"/>
         <activity-indicator name="activityIndicator"/>
     </row-panel>
