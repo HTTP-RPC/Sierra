@@ -1542,14 +1542,15 @@ public class UILoader {
         bind("text-field", JTextField.class, JTextField::new);
         bind("formatted-text-field", JFormattedTextField.class, JFormattedTextField::new);
         bind("password-field", JPasswordField.class, JPasswordField::new);
-        bind("combo-box", JxComboBox.class, JxComboBox::new);
         bind("spinner", JSpinner.class, JSpinner::new);
         bind("slider", JSlider.class, JSlider::new);
         bind("progress-bar", JProgressBar.class, JProgressBar::new);
         bind("separator", JSeparator.class, JSeparator::new);
         bind("scroll-pane", JScrollPane.class, JScrollPane::new);
-        bind("list", JxList.class, JxList::new);
         bind("text-area", JTextArea.class, JTextArea::new);
+
+        bind("list", JxList.class, JxList::new);
+        bind("combo-box", JxComboBox.class, JxComboBox::new);
 
         bind("menu-bar", JMenuBar.class, JMenuBar::new);
 
