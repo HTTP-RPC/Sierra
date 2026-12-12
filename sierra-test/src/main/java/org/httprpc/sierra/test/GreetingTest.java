@@ -26,6 +26,7 @@ import javax.swing.JFrame;
 import javax.swing.SwingUtilities;
 import javax.swing.border.EmptyBorder;
 import java.awt.Color;
+import java.awt.image.BufferedImage;
 import java.io.IOException;
 
 import static org.httprpc.kilo.util.Optionals.*;
@@ -49,22 +50,28 @@ public class GreetingTest extends JFrame implements Runnable {
             columnPanel.setBorder(new EmptyBorder(8, 8, 8, 8));
 
             columnPanel.setOpaque(true);
-            columnPanel.setBackground(Color.WHITE);
+            columnPanel.setBackground(new Color(0xff, 0xff, 0xff));
 
-            columnPanel.add(new ImagePane(), imagePane -> {
-                try (var inputStream = getClass().getResourceAsStream("world.png")) {
-                    imagePane.setImage(ImageIO.read(inputStream));
-                } catch (IOException exception) {
-                    throw new RuntimeException(exception);
-                }
+            var imagePane = new ImagePane();
 
-                imagePane.setScaleMode(ImagePane.ScaleMode.FILL_WIDTH);
-            });
+            BufferedImage image;
+            try (var inputStream = getClass().getResourceAsStream("world.png")) {
+                image = ImageIO.read(inputStream);
+            } catch (IOException exception) {
+                throw new RuntimeException(exception);
+            }
 
-            columnPanel.add(new TextPane(), textPane -> {
-                textPane.setText("Hello, World!");
-                textPane.setHorizontalAlignment(HorizontalAlignment.CENTER);
-            });
+            imagePane.setImage(image);
+            imagePane.setScaleMode(ImagePane.ScaleMode.FILL_WIDTH);
+
+            columnPanel.add(imagePane);
+
+            var textPane = new TextPane();
+
+            textPane.setText("Hello, World!");
+            textPane.setHorizontalAlignment(HorizontalAlignment.CENTER);
+
+            columnPanel.add(textPane);
 
             setContentPane(columnPanel);
         }
