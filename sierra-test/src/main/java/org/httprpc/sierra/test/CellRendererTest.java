@@ -81,8 +81,8 @@ public class CellRendererTest extends JFrame implements Runnable {
 
             setSpacing(4);
 
-            add(new ColumnPanel(), columnPanel -> {
-                columnPanel.add(new JLabel(), label -> {
+            add(UILoader.build(ColumnPanel.class, columnPanel -> {
+                columnPanel.add(UILoader.build(JLabel.class, label -> {
                     label.setPreferredSize(new Dimension(ICON_SIZE, ICON_SIZE));
 
                     label.setHorizontalAlignment(SwingConstants.CENTER);
@@ -94,20 +94,20 @@ public class CellRendererTest extends JFrame implements Runnable {
                             BasicStroke.JOIN_ROUND), 4));
 
                     iconLabel = label;
-                });
+                }));
 
                 columnPanel.add(new Spacer(), 1.0);
-            });
+            }));
 
-            add(new ColumnPanel(), columnPanel -> {
-                columnPanel.add(new JLabel(), label -> {
+            add(UILoader.build(ColumnPanel.class, columnPanel -> {
+                columnPanel.add(UILoader.build(JLabel.class, label -> {
                     label.putClientProperty("FlatLaf.styleClass", "h4");
 
                     nameLabel = label;
-                });
+                }));
 
-                columnPanel.add(new JLabel(), label -> descriptionLabel = label);
-            }, 1.0);
+                columnPanel.add(UILoader.build(JLabel.class, label -> descriptionLabel = label));
+            }), 1.0);
 
             setBorder(new EmptyBorder(4, 4, 4, 4));
         }

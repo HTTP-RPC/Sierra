@@ -1434,7 +1434,7 @@ public class UILoader {
     private JComponent root = null;
 
     private static final Map<String, Class<? extends JComponent>> types = new HashMap<>();
-    private static final Map<String, Supplier<? extends JComponent>> suppliers = new HashMap<>();
+    private static final Map<Class<? extends JComponent>, Supplier<? extends JComponent>> suppliers = new HashMap<>();
 
     private static final Map<String, Color> colors = new HashMap<>();
     private static final Map<String, Font> fonts = new HashMap<>();
@@ -1775,7 +1775,7 @@ public class UILoader {
 
         JComponent component;
         if (type != null) {
-            component = suppliers.get(tag).get();
+            component = suppliers.get(type).get();
         } else {
             if (path == null) {
                 throw new UnsupportedOperationException(String.format("Invalid tag (%s).", tag));
@@ -2262,7 +2262,7 @@ public class UILoader {
         }
 
         types.put(tag, type);
-        suppliers.put(tag, supplier);
+        suppliers.put(type, supplier);
     }
 
     /**
@@ -2304,6 +2304,40 @@ public class UILoader {
                 }
             });
         }
+    }
+
+    /**
+     * Constructs a new component instance.
+     *
+     * @param <T>
+     * The component type.
+     *
+     * @param type
+     * The component type.
+     *
+     * @param builder
+     * The component builder.
+     *
+     * @return
+     * The component instance.
+     */
+    @SuppressWarnings("unchecked")
+    public static <T extends JComponent> T build(Class<T> type, Consumer<? super T> builder) {
+        if (type == null || builder == null) {
+            throw new IllegalArgumentException();
+        }
+
+        var supplier = suppliers.get(type);
+
+        if (supplier == null) {
+            throw new IllegalArgumentException();
+        }
+
+        var component = (T)suppliers.get(type).get();
+
+        builder.accept(component);
+
+        return component;
     }
 
     /**

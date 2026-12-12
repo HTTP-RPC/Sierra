@@ -99,7 +99,11 @@ public abstract class LayoutPanel extends JPanel implements Scrollable {
      *
      * @param builder
      * The builder to apply to the component.
+     *
+     * @deprecated
+     * Use {@link UILoader#build(Class, Consumer)} instead.
      */
+    @Deprecated
     public <T extends JComponent> void add(T component, Consumer<? super T> builder) {
         add(component, builder, null);
     }
@@ -118,7 +122,11 @@ public abstract class LayoutPanel extends JPanel implements Scrollable {
      *
      * @param constraints
      * The layout constraints.
+     *
+     * @deprecated
+     * Use {@link UILoader#build(Class, Consumer)} instead.
      */
+    @Deprecated
     public <T extends JComponent> void add(T component, Consumer<? super T> builder, Object constraints) {
         if (component == null || builder == null) {
             throw new IllegalArgumentException();
