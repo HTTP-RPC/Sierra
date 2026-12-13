@@ -7,7 +7,7 @@
         <label text="abcdefg" font="small" border="#c0c0c0"/>
         <label text="hijk" font="large" border="#c0c0c0"/>
 
-        <label icon="icons/flag_24dp.svg"/>
+        <label icon="icons/flag_24dp.svg; 32" border="#c0c0c0"/>
 
         <column-panel spacing="4" border="#c0c0c0, 1, dotted" padding="8">
             <label text="abcdefg" font="medium" border="#c0c0c0"/>
@@ -25,6 +25,11 @@
 
     <label text="abcd" font="medium" border="#c0c0c0"/>
     <label text="efg" font="small" border="#c0c0c0"/>
-    <label text="hijk" font="medium" border="#c0c0c0"/>
+
+    <flow-panel padding="4" border="#c0c0c0">
+        <label icon="icons/flag_24dp.svg; 18" border="#c0c0c0"/>
+        <label text="hijk" font="medium" border="#c0c0c0"/>
+    </flow-panel>
+
     <label text="lmnop" font="small" border="#c0c0c0"/>
 </table-panel>
