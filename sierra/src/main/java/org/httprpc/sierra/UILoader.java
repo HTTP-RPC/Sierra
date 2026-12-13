@@ -1443,24 +1443,6 @@ public class UILoader {
 
     static {
         bind("label", JLabel.class, () -> new JLabel() {
-            boolean calculatingBaseline = false;
-
-            @Override
-            public String getText() {
-                return calculatingBaseline ? " " : super.getText();
-            }
-
-            @Override
-            public int getBaseline(int width, int height) {
-                calculatingBaseline = true;
-
-                try {
-                    return super.getBaseline(width, height);
-                } finally {
-                    calculatingBaseline = false;
-                }
-            }
-
             @Override
             public Icon getDisabledIcon() {
                 return coalesce(super.getDisabledIcon(), this::getIcon);
@@ -1468,24 +1450,6 @@ public class UILoader {
         });
 
         bind("button", JButton.class, () -> new JButton() {
-            boolean calculatingBaseline = false;
-
-            @Override
-            public String getText() {
-                return calculatingBaseline ? " " : super.getText();
-            }
-
-            @Override
-            public int getBaseline(int width, int height) {
-                calculatingBaseline = true;
-
-                try {
-                    return super.getBaseline(width, height);
-                } finally {
-                    calculatingBaseline = false;
-                }
-            }
-
             @Override
             public Icon getSelectedIcon() {
                 return coalesce(super.getSelectedIcon(), this::getIcon);
@@ -1503,24 +1467,6 @@ public class UILoader {
         });
 
         bind("toggle-button", JToggleButton.class, () -> new JToggleButton() {
-            boolean calculatingBaseline = false;
-
-            @Override
-            public String getText() {
-                return calculatingBaseline ? " " : super.getText();
-            }
-
-            @Override
-            public int getBaseline(int width, int height) {
-                calculatingBaseline = true;
-
-                try {
-                    return super.getBaseline(width, height);
-                } finally {
-                    calculatingBaseline = false;
-                }
-            }
-
             @Override
             public Icon getSelectedIcon() {
                 return coalesce(super.getSelectedIcon(), this::getIcon);
@@ -1602,45 +1548,8 @@ public class UILoader {
         bind("time-picker", TimePicker.class, TimePicker::new);
         bind("suggestion-picker", SuggestionPicker.class, SuggestionPicker::new);
 
-        bind("menu-button", MenuButton.class, () -> new MenuButton() {
-            boolean calculatingBaseline = false;
-
-            @Override
-            public String getText() {
-                return calculatingBaseline ? " " : super.getText();
-            }
-
-            @Override
-            public int getBaseline(int width, int height) {
-                calculatingBaseline = true;
-
-                try {
-                    return super.getBaseline(width, height);
-                } finally {
-                    calculatingBaseline = false;
-                }
-            }
-        });
-
-        bind("badge", Badge.class, () -> new Badge() {
-            boolean calculatingBaseline = false;
-
-            @Override
-            public String getText() {
-                return calculatingBaseline ? " " : super.getText();
-            }
-
-            @Override
-            public int getBaseline(int width, int height) {
-                calculatingBaseline = true;
-
-                try {
-                    return super.getBaseline(width, height);
-                } finally {
-                    calculatingBaseline = false;
-                }
-            }
-        });
+        bind("menu-button", MenuButton.class, MenuButton::new);
+        bind("badge", Badge.class, Badge::new);
 
         bind("activity-indicator", ActivityIndicator.class, ActivityIndicator::new);
 
