@@ -27,7 +27,7 @@ import static org.httprpc.kilo.util.Optionals.*;
 /**
  * Arranges components in a tabular grid.
  */
-public class TablePanel extends GridPanel {
+public class TablePanel extends LayoutPanel {
     private class TableLayoutManager extends AbstractLayoutManager {
         @Override
         public Dimension preferredLayoutSize(Container container) {
@@ -284,6 +284,9 @@ public class TablePanel extends GridPanel {
 
     private boolean alignToBaseline = false;
 
+    private int horizontalSpacing = 4;
+    private int verticalSpacing = 4;
+
     /**
      * Constructs a new table panel.
      */
@@ -353,5 +356,53 @@ public class TablePanel extends GridPanel {
 
         revalidate();
         repaint();
+    }
+
+    /**
+     * Returns the horizontal spacing. The default value is 4.
+     *
+     * @return
+     * The horizontal spacing.
+     */
+    public int getHorizontalSpacing() {
+        return horizontalSpacing;
+    }
+
+    /**
+     * Sets the horizontal spacing.
+     *
+     * @param horizontalSpacing
+     * The horizontal spacing.
+     */
+    public void setHorizontalSpacing(int horizontalSpacing) {
+        if (horizontalSpacing < 0) {
+            throw new IllegalArgumentException();
+        }
+
+        this.horizontalSpacing = horizontalSpacing;
+    }
+
+    /**
+     * Returns the vertical spacing. The default value is 4.
+     *
+     * @return
+     * The vertical spacing.
+     */
+    public int getVerticalSpacing() {
+        return verticalSpacing;
+    }
+
+    /**
+     * Sets the vertical spacing.
+     *
+     * @param verticalSpacing
+     * The vertical spacing.
+     */
+    public void setVerticalSpacing(int verticalSpacing) {
+        if (verticalSpacing < 0) {
+            throw new IllegalArgumentException();
+        }
+
+        this.verticalSpacing = verticalSpacing;
     }
 }

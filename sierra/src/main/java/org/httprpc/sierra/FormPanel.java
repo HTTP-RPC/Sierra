@@ -16,117 +16,21 @@ package org.httprpc.sierra;
 
 import javax.swing.JLabel;
 import java.awt.Component;
-import java.awt.Container;
-import java.awt.Dimension;
-import java.util.ArrayList;
-import java.util.List;
 
 /**
- * Arranges components in a labeled grid. Row contents are aligned to baseline.
+ * Arranges components in a labeled grid.
  */
-public class FormPanel extends GridPanel {
-    private class FormLayoutManager extends AbstractLayoutManager {
-        @Override
-        public Dimension preferredLayoutSize(Container container) {
-            var insets = getInsets();
-
-            var horizontalSpacing = getHorizontalSpacing();
-            var verticalSpacing = getVerticalSpacing();
-
-            var maximumLabelWidth = 0;
-            var maximumFieldWidth = 0;
-
-            var totalRowHeight = 0;
-
-            var n = labels.size();
-
-            for (var i = 0; i < n; i++) {
-                var label = labels.get(i);
-                var field = fields.get(i);
-
-                var labelSize = label.getPreferredSize();
-                var fieldSize = field.getPreferredSize();
-
-                maximumLabelWidth = Math.max(maximumLabelWidth, labelSize.width);
-                maximumFieldWidth = Math.max(maximumFieldWidth, fieldSize.width);
-
-                var labelBaseline = label.getBaseline(labelSize.width, labelSize.height);
-                var fieldBaseline = field.getBaseline(fieldSize.width, fieldSize.height);
-
-                if (!label.getText().isEmpty() && fieldBaseline < 0) {
-                    throw new UnsupportedOperationException();
-                }
-
-                var maximumAscent = Math.max(labelBaseline, fieldBaseline);
-                var maximumDescent = Math.max(labelSize.height - labelBaseline, fieldSize.height - fieldBaseline);
-
-                totalRowHeight += maximumAscent + maximumDescent;
-            }
-
-            var preferredWidth = maximumLabelWidth + maximumFieldWidth + horizontalSpacing + insets.left + insets.right;
-            var preferredHeight = totalRowHeight + verticalSpacing * (n - 1) + insets.top + insets.bottom;
-
-            return new Dimension(preferredWidth, preferredHeight);
-        }
-
-        @Override
-        public void layoutContainer(Container container) {
-            var insets = getInsets();
-
-            var horizontalSpacing = getHorizontalSpacing();
-            var verticalSpacing = getVerticalSpacing();
-
-            var maximumLabelWidth = 0;
-            var maximumFieldWidth = 0;
-
-            var n = labels.size();
-
-            for (var i = 0; i < n; i++) {
-                var label = labels.get(i);
-                var field = fields.get(i);
-
-                label.setSize(label.getPreferredSize());
-                field.setSize(field.getPreferredSize());
-
-                maximumLabelWidth = Math.max(maximumLabelWidth, label.getWidth());
-                maximumFieldWidth = Math.max(maximumFieldWidth, field.getWidth());
-            }
-
-            var y = insets.top;
-
-            for (var i = 0; i < n; i++) {
-                var label = labels.get(i);
-                var field = fields.get(i);
-
-                var labelSize = label.getSize();
-                var fieldSize = field.getSize();
-
-                var labelBaseline = label.getBaseline(labelSize.width, labelSize.height);
-                var fieldBaseline = field.getBaseline(fieldSize.width, fieldSize.height);
-
-                if (!label.getText().isEmpty() && fieldBaseline < 0) {
-                    throw new UnsupportedOperationException();
-                }
-
-                var maximumAscent = Math.max(labelBaseline, fieldBaseline);
-                var maximumDescent = Math.max(labelSize.height - labelBaseline, fieldSize.height - fieldBaseline);
-
-                label.setLocation(insets.left + maximumLabelWidth - labelSize.width, y + maximumAscent - labelBaseline);
-                field.setLocation(insets.left + maximumLabelWidth + horizontalSpacing, y + maximumAscent - fieldBaseline);
-
-                y += maximumAscent + maximumDescent + verticalSpacing;
-            }
-        }
-    }
-
-    private List<JLabel> labels = new ArrayList<>();
-    private List<Component> fields = new ArrayList<>();
-
+public class FormPanel extends TablePanel {
     /**
      * Constructs a new form panel.
      */
     public FormPanel() {
-        setLayout(new FormLayoutManager());
+        super.setColumnCount(2);
+    }
+
+    @Override
+    public void setColumnCount(int columnCount) {
+        throw new UnsupportedOperationException();
     }
 
     @Override
@@ -177,11 +81,13 @@ public class FormPanel extends GridPanel {
             }
         }
 
-        addImpl(label, null, -1);
-        addImpl(component, null, -1);
+        super.add(label, null, -1);
 
-        labels.add(label);
-        fields.add(component);
+        var field = new RowPanel();
+
+        field.add(component);
+
+        super.add(field, null, -1);
     }
 
     @Override
@@ -192,13 +98,5 @@ public class FormPanel extends GridPanel {
     @Override
     public void remove(int index) {
         throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public void removeAll() {
-        super.removeAll();
-
-        labels.clear();
-        fields.clear();
     }
 }
