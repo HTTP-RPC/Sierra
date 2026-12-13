@@ -93,6 +93,8 @@ public class RowPanel extends BoxPanel {
 
                     totalAlignmentX += component.getAlignmentX();
                 } else {
+                    component.setSize(0, height);
+
                     totalWeight += weight;
                 }
             }
