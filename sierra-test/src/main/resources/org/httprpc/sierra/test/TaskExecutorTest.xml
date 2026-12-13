@@ -8,10 +8,14 @@
         <check-box text="Check box 2"/>
     </column-panel>
 
-    <row-panel spacing="8">
-        <button name="button" text="Execute Task"/>
-        <label name="label" foreground="#808080"/>
+    <row-panel>
+        <flow-panel spacing="8">
+            <button name="button" text="Execute Task"/>
+            <label name="label" foreground="#808080"/>
+        </flow-panel>
+
         <spacer weight="1"/>
+
         <activity-indicator name="activityIndicator"/>
     </row-panel>
 </column-panel>
