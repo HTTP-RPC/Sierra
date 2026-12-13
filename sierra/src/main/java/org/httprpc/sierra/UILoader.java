@@ -2217,40 +2217,6 @@ public class UILoader {
     }
 
     /**
-     * Constructs a new component instance.
-     *
-     * @param <T>
-     * The component type.
-     *
-     * @param type
-     * The component type.
-     *
-     * @param builder
-     * The component builder.
-     *
-     * @return
-     * The component instance.
-     */
-    @SuppressWarnings("unchecked")
-    public static <T extends JComponent> T build(Class<T> type, Consumer<? super T> builder) {
-        if (type == null || builder == null) {
-            throw new IllegalArgumentException();
-        }
-
-        var supplier = suppliers.get(type);
-
-        if (supplier == null) {
-            throw new IllegalArgumentException();
-        }
-
-        var component = (T)suppliers.get(type).get();
-
-        builder.accept(component);
-
-        return component;
-    }
-
-    /**
      * Retrieves a named color.
      *
      * @param name
@@ -2327,54 +2293,6 @@ public class UILoader {
         var svgLoader = new SVGLoader();
 
         return new SVGIcon(svgLoader.load(url));
-    }
-
-    /**
-     * Creates a rounded line border.
-     *
-     * @param color
-     * The border color.
-     *
-     * @param stroke
-     * The border stroke.
-     *
-     * @param cornerRadius
-     * The corner radius.
-     *
-     * @return
-     * The border instance.
-     */
-    public static Border createRoundedLineBorder(Color color, BasicStroke stroke, int cornerRadius) {
-        return createRoundedLineBorder(color, stroke, cornerRadius, new Insets(0, 0, 0, 0));
-    }
-
-    /**
-     * Creates a rounded line border.
-     *
-     * @param color
-     * The border color.
-     *
-     * @param stroke
-     * The border stroke.
-     *
-     * @param cornerRadius
-     * The corner radius.
-     *
-     * @param padding
-     * The padding insets.
-     *
-     * @return
-     * The border instance.
-     */
-    public static Border createRoundedLineBorder(Color color, BasicStroke stroke, int cornerRadius, Insets padding) {
-        if (color == null || stroke == null || cornerRadius < 0 || padding == null) {
-            throw new IllegalArgumentException();
-        }
-
-        var outsideBorder = new RoundedLineBorder(color, stroke, cornerRadius);
-        var insideBorder = new EmptyBorder(padding.top, padding.left, padding.bottom, padding.right);
-
-        return new CompoundBorder(outsideBorder, insideBorder);
     }
 
     private static Border parseBorder(String value) {
