@@ -23,21 +23,122 @@ import java.awt.Dimension;
 public class FlowPanel extends LayoutPanel {
     private class FlowLayoutManager extends AbstractLayoutManager {
         @Override
-        public Dimension preferredLayoutSize(Container parent) {
-            // TODO
-            return null;
+        public Dimension preferredLayoutSize(Container container) {
+            var contentWidth = 0;
+
+            var maximumHeight = 0;
+
+            var maximumAscent = 0;
+            var maximumDescent = 0;
+
+            var n = getComponentCount();
+
+            for (var i = 0; i < n; i++) {
+                var component = getComponent(i);
+
+                var preferredSize = component.getPreferredSize();
+
+                contentWidth += preferredSize.width;
+
+                maximumHeight = Math.max(maximumHeight, preferredSize.height);
+
+                var baseline = component.getBaseline(preferredSize.width, preferredSize.height);
+
+                if (baseline >= 0) {
+                    maximumAscent = Math.max(maximumAscent, baseline);
+                    maximumDescent = Math.max(maximumDescent, preferredSize.height - baseline);
+                }
+            }
+
+            var insets = getInsets();
+
+            var preferredWidth = contentWidth + getSpacing() * (n - 1) + insets.left + insets.right;
+            var preferredHeight = Math.max(maximumHeight, maximumAscent + maximumDescent) + insets.top + insets.bottom;
+
+            return new Dimension(preferredWidth, preferredHeight);
         }
 
         @Override
         public void layoutContainer(Container parent) {
-            // TODO
+            var size = getSize();
+            var insets = getInsets();
+
+            var height = Math.max(size.height - (insets.top + insets.bottom), 0);
+
+            var n = getComponentCount();
+
+            var baselines = new int[n];
+
+            var maximumBaseline = 0;
+
+            for (var i = 0; i < n; i++) {
+                var component = getComponent(i);
+
+                var preferredSize = component.getPreferredSize();
+
+                component.setSize(preferredSize.width, preferredSize.height);
+
+                var baseline = component.getBaseline(preferredSize.width, preferredSize.height);
+
+                baselines[i] = baseline;
+
+                maximumBaseline = Math.max(maximumBaseline, baseline);
+            }
+
+            var x = insets.left;
+
+            for (var i = 0; i < n; i++) {
+                var component = getComponent(i);
+
+                var y = insets.top + (height - component.getHeight()) / 2;
+
+                var baseline = baselines[i];
+
+                if (baseline >= 0) {
+                    y += maximumBaseline - baseline;
+                }
+
+                component.setLocation(x, y);
+
+                x += component.getWidth() + spacing;
+            }
         }
     }
+
+    private int spacing = 4;
 
     /**
      * Constructs a new flow panel.
      */
     public FlowPanel() {
         setLayout(new FlowLayoutManager());
+    }
+
+    /**
+     * Returns the amount of space to reserve between components. The default
+     * value is 4.
+     *
+     * @return
+     * The component spacing.
+     */
+    public int getSpacing() {
+        return spacing;
+    }
+
+    /**
+     * Sets the amount of space to reserve between components.
+     *
+     * @param spacing
+     * The component spacing.
+     */
+    public void setSpacing(int spacing) {
+        if (spacing < 0) {
+            throw new IllegalArgumentException();
+        }
+
+        this.spacing = spacing;
+
+        revalidate();
+        repaint();
     }
 }

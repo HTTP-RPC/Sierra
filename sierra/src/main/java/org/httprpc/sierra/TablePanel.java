@@ -336,7 +336,8 @@ public class TablePanel extends LayoutPanel {
     }
 
     /**
-     * Returns the horizontal spacing. The default value is 4.
+     * Returns the amount of horizontal space to reserve between components.
+     * The default value is 4.
      *
      * @return
      * The horizontal spacing.
@@ -346,7 +347,7 @@ public class TablePanel extends LayoutPanel {
     }
 
     /**
-     * Sets the horizontal spacing.
+     * Sets the amount of horizontal space to reserve between components.
      *
      * @param horizontalSpacing
      * The horizontal spacing.
@@ -357,10 +358,14 @@ public class TablePanel extends LayoutPanel {
         }
 
         this.horizontalSpacing = horizontalSpacing;
+
+        revalidate();
+        repaint();
     }
 
     /**
-     * Returns the vertical spacing. The default value is 4.
+     * Returns the amount of vertical space to reserve between components. The
+     * default value is 4.
      *
      * @return
      * The vertical spacing.
@@ -370,7 +375,7 @@ public class TablePanel extends LayoutPanel {
     }
 
     /**
-     * Sets the vertical spacing.
+     * Sets the amount of vertical space to reserve between components.
      *
      * @param verticalSpacing
      * The vertical spacing.
@@ -381,5 +386,8 @@ public class TablePanel extends LayoutPanel {
         }
 
         this.verticalSpacing = verticalSpacing;
+
+        revalidate();
+        repaint();
     }
 }

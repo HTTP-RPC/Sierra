@@ -71,13 +71,12 @@ public class RowPanel extends BoxPanel {
             var insets = getInsets();
 
             var width = Math.max(size.width - (insets.left + insets.right), 0);
+            var height = Math.max(size.height - (insets.top + insets.bottom), 0);
 
             var fixedWidth = 0;
             var totalAlignmentX = 0.0;
 
             var totalWeight = 0.0;
-
-            var height = Math.max(size.height - (insets.top + insets.bottom), 0);
 
             var n = getComponentCount();
 

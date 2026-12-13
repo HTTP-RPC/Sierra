@@ -70,7 +70,7 @@ public abstract class BoxPanel extends LayoutPanel {
     }
 
     /**
-     * Returns the amount of space between successive components. The default
+     * Returns the amount of space to reserve between components. The default
      * value is 0.
      *
      * @return
@@ -81,7 +81,7 @@ public abstract class BoxPanel extends LayoutPanel {
     }
 
     /**
-     * Sets the amount of space between successive components.
+     * Sets the amount of space to reserve between components.
      *
      * @param spacing
      * The component spacing.

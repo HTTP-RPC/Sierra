@@ -113,7 +113,7 @@
 <!ELEMENT radio-button-menu-item EMPTY>
 <!ATTLIST radio-button-menu-item %javax.swing.JRadioButtonMenuItem;>
 <!ENTITY % org.httprpc.sierra.BoxPanel "%org.httprpc.sierra.LayoutPanel; spacing CDATA ">
-<!ENTITY % org.httprpc.sierra.FlowPanel "%org.httprpc.sierra.LayoutPanel; ">
+<!ENTITY % org.httprpc.sierra.FlowPanel "%org.httprpc.sierra.LayoutPanel; spacing CDATA ">
 <!ELEMENT flow-panel (ANY)>
 <!ATTLIST flow-panel %org.httprpc.sierra.FlowPanel;>
 <!ENTITY % org.httprpc.sierra.MenuButton "%javax.swing.JButton; popupHorizontalAlignment (left|right|center|leading|trailing) popupVerticalAlignment (top|bottom|center) ">

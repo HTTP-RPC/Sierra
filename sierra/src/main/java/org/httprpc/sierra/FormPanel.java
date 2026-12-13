@@ -83,7 +83,7 @@ public class FormPanel extends TablePanel {
 
         super.add(label, null, -1);
 
-        var fieldPanel = new RowPanel();
+        var fieldPanel = new FlowPanel();
 
         fieldPanel.add(component);
 
