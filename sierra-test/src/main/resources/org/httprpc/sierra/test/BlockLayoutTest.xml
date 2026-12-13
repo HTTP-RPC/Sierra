@@ -8,16 +8,14 @@
             <label text="Heading 1" styleClass="h1"/>
             <text-pane text="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."/>
 
-            <row-panel>
-                <form-panel>
-                    <validated-text-field label="Field 1" columns="12" pattern="[a-zA-Z]*"/>
-                    <validated-text-field label="Field 2" columns="12" pattern="[0-9]*"/>
+            <form-panel>
+                <validated-text-field label="Field 1" columns="12" pattern="[a-zA-Z]*"/>
+                <validated-text-field label="Field 2" columns="12" pattern="[0-9]*"/>
 
-                    <check-box text="Check box"/>
+                <check-box text="Check box"/>
 
-                    <button name="submitButton" text="Submit"/>
-                </form-panel>
-            </row-panel>
+                <button name="submitButton" text="Submit"/>
+            </form-panel>
         </column-panel>
 
         <column-panel spacing="4">
