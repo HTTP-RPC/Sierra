@@ -183,14 +183,14 @@ public class UILoader {
         WEIGHT("weight", Double.class),
 
         /**
-         * Label attribute.
-         */
-        LABEL("label", String.class),
-
-        /**
          * Column span attribute.
          */
         COLUMN_SPAN("columnSpan", Integer.class),
+
+        /**
+         * Label attribute.
+         */
+        LABEL("label", String.class),
 
         /**
          * Group attribute.
@@ -1534,10 +1534,11 @@ public class UILoader {
         bind("table", JxTable.class, JxTable::new);
         bind("tree", JxTree.class, JxTree::new);
 
-        bind("row-panel", RowPanel.class, RowPanel::new);
         bind("column-panel", ColumnPanel.class, ColumnPanel::new);
-        bind("form-panel", FormPanel.class, FormPanel::new);
+        bind("row-panel", RowPanel.class, RowPanel::new);
+        bind("flow-panel", FlowPanel.class, FlowPanel::new);
         bind("table-panel", TablePanel.class, TablePanel::new);
+        bind("form-panel", FormPanel.class, FormPanel::new);
         bind("stack-panel", StackPanel.class, StackPanel::new);
         bind("spacer", Spacer.class, Spacer::new);
         bind("text-pane", TextPane.class, TextPane::new);
@@ -1761,10 +1762,10 @@ public class UILoader {
                 component.setPreferredSize(parseSize(value));
             } else if (name.equals(Attribute.WEIGHT.getName())) {
                 constraints = Double.parseDouble(value);
-            } else if (name.equals(Attribute.LABEL.getName())) {
-                constraints = getText(value);
             } else if (name.equals(Attribute.COLUMN_SPAN.getName())) {
                 constraints = Integer.parseInt(value);
+            } else if (name.equals(Attribute.LABEL.getName())) {
+                constraints = getText(value);
             } else if (name.equals(Attribute.GROUP.getName())) {
                 if (type == null) {
                     continue;

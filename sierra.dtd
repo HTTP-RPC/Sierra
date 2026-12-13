@@ -1,4 +1,4 @@
-<!ENTITY % org.httprpc.sierra.UILoader "name CDATA title CDATA titleColor CDATA titleFont CDATA titleJustification (left|right|center|leading|trailing) titlePosition (above-top|top|below-top|above-bottom|bottom|below-bottom) border CDATA padding CDATA width CDATA height CDATA size CDATA weight CDATA label CDATA columnSpan CDATA group CDATA tabTitle CDATA tabIcon CDATA style CDATA styleClass CDATA ">
+<!ENTITY % org.httprpc.sierra.UILoader "name CDATA title CDATA titleColor CDATA titleFont CDATA titleJustification (left|right|center|leading|trailing) titlePosition (above-top|top|below-top|above-bottom|bottom|below-bottom) border CDATA padding CDATA width CDATA height CDATA size CDATA weight CDATA columnSpan CDATA label CDATA group CDATA tabTitle CDATA tabIcon CDATA style CDATA styleClass CDATA ">
 <!ENTITY % java.awt.Component "%org.httprpc.sierra.UILoader; font CDATA name CDATA visible (true|false) enabled (true|false) foreground CDATA background CDATA ignoreRepaint (true|false) focusable (true|false) focusTraversalKeysEnabled (true|false) ">
 <!ENTITY % java.awt.Container "%java.awt.Component; font CDATA focusCycleRoot (true|false) focusTraversalPolicyProvider (true|false) ">
 <!ENTITY % javax.swing.JComponent "%java.awt.Container; font CDATA visible (true|false) enabled (true|false) doubleBuffered (true|false) foreground CDATA background CDATA opaque (true|false) alignmentX CDATA alignmentY CDATA inheritsPopupMenu (true|false) requestFocusEnabled (true|false) verifyInputWhenFocusTarget (true|false) debugGraphicsOptions CDATA toolTipText CDATA autoscrolls (true|false) ">
@@ -113,7 +113,9 @@
 <!ELEMENT radio-button-menu-item EMPTY>
 <!ATTLIST radio-button-menu-item %javax.swing.JRadioButtonMenuItem;>
 <!ENTITY % org.httprpc.sierra.BoxPanel "%org.httprpc.sierra.LayoutPanel; spacing CDATA ">
-<!ENTITY % org.httprpc.sierra.GridPanel "%org.httprpc.sierra.LayoutPanel; horizontalSpacing CDATA verticalSpacing CDATA ">
+<!ENTITY % org.httprpc.sierra.FlowPanel "%org.httprpc.sierra.LayoutPanel; ">
+<!ELEMENT flow-panel (ANY)>
+<!ATTLIST flow-panel %org.httprpc.sierra.FlowPanel;>
 <!ENTITY % org.httprpc.sierra.MenuButton "%javax.swing.JButton; popupHorizontalAlignment (left|right|center|leading|trailing) popupVerticalAlignment (top|bottom|center) ">
 <!ELEMENT menu-button (ANY)>
 <!ATTLIST menu-button %org.httprpc.sierra.MenuButton;>
@@ -124,24 +126,24 @@
 <!ENTITY % org.httprpc.sierra.StackPanel "%org.httprpc.sierra.LayoutPanel; ">
 <!ELEMENT stack-panel (ANY)>
 <!ATTLIST stack-panel %org.httprpc.sierra.StackPanel;>
+<!ENTITY % org.httprpc.sierra.TablePanel "%org.httprpc.sierra.LayoutPanel; columnCount CDATA horizontalSpacing CDATA verticalSpacing CDATA ">
+<!ELEMENT table-panel (ANY)>
+<!ATTLIST table-panel %org.httprpc.sierra.TablePanel;>
 <!ENTITY % org.httprpc.sierra.ValidatedTextField "%javax.swing.JTextField; value CDATA pattern CDATA ">
 <!ELEMENT validated-text-field EMPTY>
 <!ATTLIST validated-text-field %org.httprpc.sierra.ValidatedTextField;>
 <!ENTITY % org.httprpc.sierra.ColumnPanel "%org.httprpc.sierra.BoxPanel; ">
 <!ELEMENT column-panel (ANY)>
 <!ATTLIST column-panel %org.httprpc.sierra.ColumnPanel;>
-<!ENTITY % org.httprpc.sierra.FormPanel "%org.httprpc.sierra.GridPanel; ">
+<!ENTITY % org.httprpc.sierra.FormPanel "%org.httprpc.sierra.TablePanel; columnCount CDATA ">
 <!ELEMENT form-panel (ANY)>
 <!ATTLIST form-panel %org.httprpc.sierra.FormPanel;>
-<!ENTITY % org.httprpc.sierra.RowPanel "%org.httprpc.sierra.BoxPanel; alignToBaseline (true|false) ">
+<!ENTITY % org.httprpc.sierra.RowPanel "%org.httprpc.sierra.BoxPanel; ">
 <!ELEMENT row-panel (ANY)>
 <!ATTLIST row-panel %org.httprpc.sierra.RowPanel;>
 <!ENTITY % org.httprpc.sierra.SuggestionPicker "%org.httprpc.sierra.Picker; maximumRowCount CDATA ">
 <!ELEMENT suggestion-picker EMPTY>
 <!ATTLIST suggestion-picker %org.httprpc.sierra.SuggestionPicker;>
-<!ENTITY % org.httprpc.sierra.TablePanel "%org.httprpc.sierra.GridPanel; columnCount CDATA alignToBaseline (true|false) ">
-<!ELEMENT table-panel (ANY)>
-<!ATTLIST table-panel %org.httprpc.sierra.TablePanel;>
 <!ENTITY % org.httprpc.sierra.TemporalPicker "%org.httprpc.sierra.Picker; ">
 <!ENTITY % org.httprpc.sierra.DatePicker "%org.httprpc.sierra.TemporalPicker; ">
 <!ELEMENT date-picker EMPTY>

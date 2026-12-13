@@ -18,7 +18,7 @@ import java.awt.Container;
 import java.awt.Dimension;
 
 /**
- * Arranges components in a vertical line.
+ * Arranges components in a vertical line, horizontally justifying content.
  */
 public class ColumnPanel extends BoxPanel {
     private class ColumnLayoutManager extends AbstractLayoutManager {

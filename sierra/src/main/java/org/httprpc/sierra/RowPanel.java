@@ -18,7 +18,7 @@ import java.awt.Container;
 import java.awt.Dimension;
 
 /**
- * Arranges components in a horizontal line.
+ * Arranges components in a horizontal line, vertically justifying content.
  */
 public class RowPanel extends BoxPanel {
     private class RowLayoutManager extends AbstractLayoutManager {
@@ -184,6 +184,7 @@ public class RowPanel extends BoxPanel {
         }
     }
 
+    // TODO Remove
     private boolean alignToBaseline = false;
 
     /**
@@ -191,29 +192,5 @@ public class RowPanel extends BoxPanel {
      */
     public RowPanel() {
         setLayout(new RowLayoutManager());
-    }
-
-    /**
-     * Indicates that components will be aligned to baseline. The default value
-     * is {@code false}.
-     *
-     * @return
-     * {@code true} if baseline alignment is enabled; {@code false}, otherwise.
-     */
-    public boolean getAlignToBaseline() {
-        return alignToBaseline;
-    }
-
-    /**
-     * Toggles baseline alignment.
-     *
-     * @param alignToBaseline
-     * {@code true} to enable baseline alignment; {@code false} to disable it.
-     */
-    public void setAlignToBaseline(boolean alignToBaseline) {
-        this.alignToBaseline = alignToBaseline;
-
-        revalidate();
-        repaint();
     }
 }

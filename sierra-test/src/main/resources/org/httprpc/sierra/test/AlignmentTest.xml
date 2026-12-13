@@ -2,8 +2,8 @@
 
 <!DOCTYPE table-panel SYSTEM "sierra.dtd">
 
-<table-panel columnCount="4" alignToBaseline="true" padding="8" opaque="true">
-    <row-panel alignToBaseline="true" spacing="4" border="#c0c0c0" padding="4" columnSpan="3">
+<table-panel columnCount="4" padding="8" opaque="true">
+    <row-panel spacing="4" border="#c0c0c0" padding="4" columnSpan="3">
         <label text="abcdefg" font="small" border="#c0c0c0"/>
         <label text="hijk" font="large" border="#c0c0c0"/>
 
@@ -14,7 +14,7 @@
             <label text="hijk" font="small" border="#c0c0c0"/>
         </column-panel>
 
-        <row-panel alignToBaseline="true" spacing="4" border="#c0c0c0, 1, dotted" padding="8">
+        <row-panel spacing="4" border="#c0c0c0, 1, dotted" padding="8">
             <label text="abcd" font="large" border="#c0c0c0"/>
             <label text="efg" font="medium" border="#c0c0c0"/>
             <label text="hijk" font="small" border="#c0c0c0"/>

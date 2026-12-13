@@ -9,10 +9,11 @@ Sierra is an open-source framework for simplifying development of Java Swing app
 
 Sierra provides the `UILoader` class, which can be used in conjunction with the following types to declaratively establish a hierarchy of user interface elements:
 
-* `ColumnPanel` - arranges components in a vertical line
-* `RowPanel` - arranges components in a horizontal line
-* `FormPanel` - arranges components in a labeled grid
+* `ColumnPanel` - arranges components in a vertical line, horizontally justifying content
+* `RowPanel` - arranges components in a horizontal line, vertically justifying content
+* `FlowPanel` - arranges components in a horizontal line, aligning contents to baseline
 * `TablePanel` - arranges components in a tabular grid
+* `FormPanel` - arranges components in a labeled grid
 * `StackPanel` - sizes components to fill the available space
 * `Spacer` - provides fixed or flexible space between other components
 
@@ -307,6 +308,29 @@ The "weight" attribute specifies the amount of excess space in a column or row p
 
 The "alignmentX" and "alignmentY" properties are used to determine the size of an unweighted component when there is not enough space in a row or column panel. The value represents the extent to which the component will be resized, relative to other unweighted components in the container. A value of 0 (the default applied by `UILoader`) indicates that the component should not be resized.
 
+## Column Span Values
+The "columnSpan" attribute specifies the number of columns a cell will occupy in a `TablePanel`. For example:
+
+```xml
+<table-panel columnCount="4" padding="8" opaque="true">
+    <button text="One"/>
+    <button text="Two"/>
+    <button text="Three"/>
+    <button text="Four"/>
+
+    <button text="Five" columnSpan="2"/>
+    <button text="Six"/>
+    <button text="Seven"/>
+
+    <button text="Eight"/>
+    <button text="Nine" columnSpan="3"/>
+
+    <button text="Ten" columnSpan="4"/>
+</table-panel>
+```
+
+<img src="README/table.png" width="428px"/>
+
 ## Label Values
 The "label" attribute associates a description with a form field. For example:
 
@@ -335,29 +359,6 @@ field1 = Field &1
 ```
 
 To include a literal ampersand character in a label, two consecutive ampersands can be used; e.g. "&amp;amp;&amp;amp;" or "&&".
-
-## Column Span Values
-The "columnSpan" attribute specifies the number of columns a cell will occupy in a `TablePanel`. For example:
-
-```xml
-<table-panel columnCount="4" padding="8" opaque="true">
-    <button text="One"/>
-    <button text="Two"/>
-    <button text="Three"/>
-    <button text="Four"/>
-
-    <button text="Five" columnSpan="2"/>
-    <button text="Six"/>
-    <button text="Seven"/>
-
-    <button text="Eight"/>
-    <button text="Nine" columnSpan="3"/>
-
-    <button text="Ten" columnSpan="4"/>
-</table-panel>
-```
-
-<img src="README/table.png" width="428px"/>
 
 ## Button Groups
 The "group" attribute associates a button with a button group. For example, the following markup creates a toggle button belonging to the "alignment" group:

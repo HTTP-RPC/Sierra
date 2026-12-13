@@ -3,7 +3,7 @@
 <!DOCTYPE column-panel SYSTEM "sierra.dtd">
 
 <column-panel spacing="4" padding="4" opaque="true">
-    <row-panel alignToBaseline="true" spacing="4">
+    <row-panel spacing="4">
         <label text="abcd" horizontalAlignment="center" border="#c0c0c0" weight="3"/>
         <label text="efg" horizontalAlignment="center" border="#c0c0c0" weight="2"/>
 
