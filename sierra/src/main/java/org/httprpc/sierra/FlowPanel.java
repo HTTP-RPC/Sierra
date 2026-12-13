@@ -65,12 +65,12 @@ public class FlowPanel extends LayoutPanel {
 
             var height = Math.max(size.height - (insets.top + insets.bottom), 0);
 
+            var maximumAscent = 0;
+            var maximumDescent = 0;
+
             var n = getComponentCount();
 
             var baselines = new int[n];
-
-            var maximumAscent = 0;
-            var maximumDescent = 0;
 
             for (var i = 0; i < n; i++) {
                 var component = getComponent(i);
@@ -81,12 +81,12 @@ public class FlowPanel extends LayoutPanel {
 
                 var baseline = component.getBaseline(preferredSize.width, preferredSize.height);
 
-                baselines[i] = baseline;
-
                 if (baseline >= 0) {
                     maximumAscent = Math.max(maximumAscent, baseline);
                     maximumDescent = Math.max(maximumDescent, preferredSize.height - baseline);
                 }
+
+                baselines[i] = baseline;
             }
 
             var x = insets.left;
