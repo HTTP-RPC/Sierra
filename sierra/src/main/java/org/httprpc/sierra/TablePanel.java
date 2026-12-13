@@ -283,7 +283,7 @@ public class TablePanel extends LayoutPanel {
     private int columnCount = 1;
 
     // TODO Remove
-    private boolean alignToBaseline = false;
+    private boolean alignToBaseline = true;
 
     private int horizontalSpacing = 4;
     private int verticalSpacing = 4;

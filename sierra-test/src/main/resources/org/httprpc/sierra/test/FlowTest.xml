@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE flow-panel SYSTEM "sierra.dtd">
+
+<flow-panel border="#c0c0c0" padding="4" columnSpan="3">
+    <label text="abcd" font="small.font" border="#c0c0c0"/>
+    <button icon="icons/flag_24dp.svg"/>
+    <label text="efg" font="h2.font" border="#c0c0c0"/>
+    <button icon="icons/flag_24dp.svg; 48"/>
+    <label text="hijk" font="large.font" border="#c0c0c0"/>
+</flow-panel>
