@@ -33,9 +33,6 @@ public class TablePanel extends LayoutPanel {
         public Dimension preferredLayoutSize(Container container) {
             var insets = getInsets();
 
-            var horizontalSpacing = getHorizontalSpacing();
-            var verticalSpacing = getVerticalSpacing();
-
             var columnWidths = listOf(iterableOf(0, columnCount));
 
             var totalRowHeight = 0;
@@ -43,10 +40,10 @@ public class TablePanel extends LayoutPanel {
 
             var columnIndex = 0;
 
-            var rowHeight = 0;
+            var maximumAscent = 0;
+            var maximumDescent = 0;
 
-            var maximumRowAscent = 0;
-            var maximumRowDescent = 0;
+            var maximumHeight = 0;
 
             var n = getComponentCount();
 
@@ -61,47 +58,29 @@ public class TablePanel extends LayoutPanel {
                     columnWidths.set(columnIndex, Math.max(columnWidths.get(columnIndex), preferredSize.width));
                 }
 
-                if (alignToBaseline) {
-                    var baseline = component.getBaseline(preferredSize.width, preferredSize.height);
+                var baseline = component.getBaseline(preferredSize.width, preferredSize.height);
 
-                    if (baseline < 0) {
-                        throw new UnsupportedOperationException();
-                    }
-
-                    maximumRowAscent = Math.max(maximumRowAscent, baseline);
-                    maximumRowDescent = Math.max(maximumRowDescent, preferredSize.height - baseline);
-                } else {
-                    rowHeight = Math.max(rowHeight, preferredSize.height);
+                if (baseline >= 0) {
+                    maximumAscent = Math.max(maximumAscent, baseline);
+                    maximumDescent = Math.max(maximumDescent, preferredSize.height - baseline);
                 }
+
+                maximumHeight = Math.max(maximumHeight, preferredSize.height);
 
                 columnIndex += columnSpan;
 
-                if (columnIndex == columnCount) {
-                    if (alignToBaseline) {
-                        totalRowHeight += maximumRowAscent + maximumRowDescent;
-                    } else {
-                        totalRowHeight += rowHeight;
-                    }
+                if (columnIndex == columnCount || i == n - 1) {
+                    totalRowHeight += Math.max(maximumAscent + maximumDescent, maximumHeight);
 
                     rowCount++;
 
                     columnIndex = 0;
 
-                    rowHeight = 0;
+                    maximumAscent = 0;
+                    maximumDescent = 0;
 
-                    maximumRowAscent = 0;
-                    maximumRowDescent = 0;
+                    maximumHeight = 0;
                 }
-            }
-
-            if (columnIndex < columnCount) {
-                if (alignToBaseline) {
-                    totalRowHeight += maximumRowAscent + maximumRowDescent;
-                } else {
-                    totalRowHeight += rowHeight;
-                }
-
-                rowCount++;
             }
 
             adjustColumnWidths(columnWidths);
@@ -118,22 +97,23 @@ public class TablePanel extends LayoutPanel {
         public void layoutContainer(Container parent) {
             var insets = getInsets();
 
-            var horizontalSpacing = getHorizontalSpacing();
-            var verticalSpacing = getVerticalSpacing();
-
             var columnWidths = listOf(iterableOf(0, columnCount));
 
+            var rowAscents = new ArrayList<Integer>();
+            var rowDescents = new ArrayList<Integer>();
+
             var rowHeights = new ArrayList<Integer>();
-            var rowBaselines = new ArrayList<Integer>();
 
             var columnIndex = 0;
 
-            var rowHeight = 0;
+            var maximumAscent = 0;
+            var maximumDescent = 0;
 
-            var maximumRowAscent = 0;
-            var maximumRowDescent = 0;
+            var maximumHeight = 0;
 
             var n = getComponentCount();
+
+            var baselines = new int[n];
 
             for (var i = 0; i < n; i++) {
                 var component = getComponent(i);
@@ -146,44 +126,31 @@ public class TablePanel extends LayoutPanel {
                     columnWidths.set(columnIndex, Math.max(columnWidths.get(columnIndex), preferredSize.width));
                 }
 
-                if (alignToBaseline) {
-                    var baseline = component.getBaseline(preferredSize.width, preferredSize.height);
+                var baseline = component.getBaseline(preferredSize.width, preferredSize.height);
 
-                    if (baseline < 0) {
-                        throw new UnsupportedOperationException();
-                    }
-
-                    maximumRowAscent = Math.max(maximumRowAscent, baseline);
-                    maximumRowDescent = Math.max(maximumRowDescent, preferredSize.height - baseline);
-                } else {
-                    rowHeight = Math.max(rowHeight, preferredSize.height);
+                if (baseline >= 0) {
+                    maximumAscent = Math.max(maximumAscent, baseline);
+                    maximumDescent = Math.max(maximumDescent, preferredSize.height - baseline);
                 }
+
+                maximumHeight = Math.max(maximumHeight, preferredSize.height);
+
+                baselines[i] = baseline;
 
                 columnIndex += columnSpan;
 
-                if (columnIndex == columnCount) {
-                    if (alignToBaseline) {
-                        rowHeights.add(maximumRowAscent + maximumRowDescent);
-                        rowBaselines.add(maximumRowAscent);
-                    } else {
-                        rowHeights.add(rowHeight);
-                    }
+                if (columnIndex == columnCount || i == n - 1) {
+                    rowAscents.add(maximumAscent);
+                    rowDescents.add(maximumDescent);
+
+                    rowHeights.add(Math.max(maximumAscent + maximumDescent, maximumHeight));
 
                     columnIndex = 0;
 
-                    rowHeight = 0;
+                    maximumAscent = 0;
+                    maximumDescent = 0;
 
-                    maximumRowAscent = 0;
-                    maximumRowDescent = 0;
-                }
-            }
-
-            if (columnIndex < columnCount) {
-                if (alignToBaseline) {
-                    rowHeights.add(maximumRowAscent + maximumRowDescent);
-                    rowBaselines.add(maximumRowAscent);
-                } else {
-                    rowHeights.add(rowHeight);
+                    maximumHeight = 0;
                 }
             }
 
@@ -209,20 +176,21 @@ public class TablePanel extends LayoutPanel {
                     columnIndex++;
                 }
 
-                var cellHeight = alignToBaseline ? component.getPreferredSize().height : rowHeights.get(rowIndex);
+                var cellHeight = component.getPreferredSize().height;
 
                 component.setSize(cellWidth + horizontalSpacing * (columnSpan - 1), cellHeight);
 
-                if (alignToBaseline) {
-                    var baseline = component.getBaseline(component.getWidth(), component.getHeight());
+                var rowHeight = rowHeights.get(rowIndex);
 
-                    if (baseline < 0) {
-                        throw new UnsupportedOperationException();
-                    }
+                var baseline = baselines[i];
 
-                    component.setLocation(x, y + (rowBaselines.get(rowIndex) - baseline));
+                if (baseline >= 0) {
+                    var rowAscent = rowAscents.get(rowIndex);
+                    var rowDescent = rowDescents.get(rowIndex);
+
+                    component.setLocation(x, y + (rowHeight - (rowAscent + rowDescent)) / 2 + rowAscent - baseline);
                 } else {
-                    component.setLocation(x, y);
+                    component.setLocation(x, y + (rowHeight - component.getHeight()) / 2);
                 }
 
                 if (columnIndex == columnCount) {
@@ -230,7 +198,7 @@ public class TablePanel extends LayoutPanel {
 
                     x = insets.left;
 
-                    y += rowHeights.get(rowIndex) + verticalSpacing;
+                    y += rowHeight + verticalSpacing;
 
                     rowIndex++;
                 } else {
@@ -263,7 +231,7 @@ public class TablePanel extends LayoutPanel {
                     columnIndex++;
                 }
 
-                cellWidth += getHorizontalSpacing() * (columnSpan - 1);
+                cellWidth += horizontalSpacing * (columnSpan - 1);
 
                 var delta = preferredSize.width - cellWidth;
 
@@ -281,9 +249,6 @@ public class TablePanel extends LayoutPanel {
     private List<Integer> columnSpans = new ArrayList<>();
 
     private int columnCount = 1;
-
-    // TODO Remove
-    private boolean alignToBaseline = true;
 
     private int horizontalSpacing = 4;
     private int verticalSpacing = 4;
