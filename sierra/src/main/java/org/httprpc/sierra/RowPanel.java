@@ -31,9 +31,6 @@ public class RowPanel extends BoxPanel {
 
             var contentHeight = 0;
 
-            var maximumAscent = 0;
-            var maximumDescent = 0;
-
             var n = getComponentCount();
 
             for (var i = 0; i < n; i++) {
@@ -57,22 +54,7 @@ public class RowPanel extends BoxPanel {
                     variableWidth = Math.max(variableWidth, (int)Math.ceil(preferredSize.width * (totalWeight / weight)));
                 }
 
-                if (alignToBaseline) {
-                    var baseline = component.getBaseline(preferredSize.width, preferredSize.height);
-
-                    if (baseline < 0) {
-                        throw new UnsupportedOperationException();
-                    }
-
-                    maximumAscent = Math.max(maximumAscent, baseline);
-                    maximumDescent = Math.max(maximumDescent, preferredSize.height - baseline);
-                } else {
-                    contentHeight = Math.max(contentHeight, preferredSize.height);
-                }
-            }
-
-            if (alignToBaseline) {
-                contentHeight = maximumAscent + maximumDescent;
+                contentHeight = Math.max(contentHeight, preferredSize.height);
             }
 
             var insets = getInsets();
@@ -99,46 +81,20 @@ public class RowPanel extends BoxPanel {
 
             var n = getComponentCount();
 
-            var baselines = alignToBaseline ? new int[n] : null;
-
-            var maximumBaseline = 0;
-
             for (var i = 0; i < n; i++) {
                 var component = getComponent(i);
 
                 var weight = getWeight(i);
 
                 if (Double.isNaN(weight)) {
-                    if (alignToBaseline) {
-                        component.setSize(component.getPreferredSize());
-                    } else {
-                        component.setSize(Integer.MAX_VALUE, height);
-                        component.setSize(component.getPreferredSize().width, height);
-                    }
+                    component.setSize(Integer.MAX_VALUE, height);
+                    component.setSize(component.getPreferredSize().width, height);
 
                     fixedWidth += component.getWidth();
 
                     totalAlignmentX += component.getAlignmentX();
                 } else {
-                    if (alignToBaseline) {
-                        component.setSize(0, component.getPreferredSize().height);
-                    } else {
-                        component.setSize(0, height);
-                    }
-
                     totalWeight += weight;
-                }
-
-                if (alignToBaseline) {
-                    var baseline = component.getBaseline(component.getWidth(), component.getHeight());
-
-                    if (baseline < 0) {
-                        throw new UnsupportedOperationException();
-                    }
-
-                    baselines[i] = baseline;
-
-                    maximumBaseline = Math.max(maximumBaseline, baseline);
                 }
             }
 
@@ -171,21 +127,12 @@ public class RowPanel extends BoxPanel {
                     component.setSize(remainingWidth, component.getHeight());
                 }
 
-                var y = insets.top;
-
-                if (alignToBaseline) {
-                    y += (maximumBaseline - baselines[i]);
-                }
-
-                component.setLocation(x, y);
+                component.setLocation(x, insets.top);
 
                 x += component.getWidth() + spacing;
             }
         }
     }
-
-    // TODO Remove
-    private boolean alignToBaseline = false;
 
     /**
      * Constructs a new row panel.
