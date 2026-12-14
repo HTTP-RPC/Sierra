@@ -30,7 +30,6 @@ import javax.swing.SwingConstants;
 import javax.swing.SwingUtilities;
 import javax.swing.UIManager;
 import javax.swing.border.EmptyBorder;
-import java.awt.BasicStroke;
 import java.awt.Color;
 import java.awt.Component;
 import java.awt.Dimension;
@@ -70,10 +69,7 @@ public class CellRendererTest extends JFrame implements Runnable {
                     label.setHorizontalAlignment(SwingConstants.CENTER);
                     label.setVerticalAlignment(SwingConstants.CENTER);
 
-                    label.setBorder(UILoader.createRoundedLineBorder(UIManager.getColor("List.selectionInactiveBackground"),
-                        new BasicStroke(1,
-                            BasicStroke.CAP_ROUND,
-                            BasicStroke.JOIN_ROUND), 4));
+                    label.setBorder(UILoader.createLineBorder(UIManager.getColor("List.selectionInactiveBackground"), 1, UILoader.LineStyle.SOLID, 4));
 
                     iconLabel = label;
                 });

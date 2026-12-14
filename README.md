@@ -236,7 +236,7 @@ For example, this markup creates a label with a light gray border and four pixel
 <label text="Page Start" horizontalAlignment="center" border="light-gray" padding="4"/>
 ```
 
-Border thickness, style, and corner radius can be specified as shown below:
+Border thickness, line style, and corner radius can be specified as shown below:
 
 ```xml
 <image-pane image="lighthouse.jpg" scaleMode="fill-height" border="#008000, 2, solid, 16"/>

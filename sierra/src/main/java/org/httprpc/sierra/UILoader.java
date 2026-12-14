@@ -1047,6 +1047,34 @@ public class UILoader {
     }
 
     /**
+     * Line style options.
+     */
+    public enum LineStyle {
+        /**
+         * Solid.
+         */
+        SOLID,
+
+        /**
+         * Dotted.
+         */
+        DOTTED,
+
+        /**
+         * Dashed.
+         */
+        DASHED;
+
+        private float[] getDashArray(int thickness) {
+            return switch(this) {
+                case SOLID -> null;
+                case DASHED -> new float[] {thickness * 2.5f, thickness * 5.0f};
+                case DOTTED -> new float[] {0.0f, thickness * 2.5f};
+            };
+        }
+    }
+
+    /**
      * SVG icon.
      */
     public static class SVGIcon implements Icon {
@@ -1299,12 +1327,14 @@ public class UILoader {
 
     private static class RoundedLineBorder implements Border {
         Color color;
-        BasicStroke stroke;
+        int thickness;
+        LineStyle lineStyle;
         int cornerRadius;
 
-        RoundedLineBorder(Color color, BasicStroke stroke, int cornerRadius) {
+        RoundedLineBorder(Color color, int thickness, LineStyle lineStyle, int cornerRadius) {
             this.color = color;
-            this.stroke = stroke;
+            this.thickness = thickness;
+            this.lineStyle = lineStyle;
             this.cornerRadius = cornerRadius;
         }
 
@@ -1348,13 +1378,14 @@ public class UILoader {
             }
 
             graphics.setColor(color);
-            graphics.setStroke(stroke);
-
-            var thickness = (double)stroke.getLineWidth();
+            graphics.setStroke(new BasicStroke(thickness,
+                BasicStroke.CAP_ROUND,
+                BasicStroke.JOIN_ROUND,
+                0.0f, lineStyle.getDashArray(thickness), 0.0f));
 
             var arc = cornerRadius * 2 - thickness;
 
-            graphics.draw(new RoundRectangle2D.Double(x + thickness / 2, y + thickness / 2,
+            graphics.draw(new RoundRectangle2D.Double(x + (double)thickness / 2, y + (double)thickness / 2,
                 width - thickness, height - thickness,
                 arc, arc));
 
@@ -1363,8 +1394,6 @@ public class UILoader {
 
         @Override
         public Insets getBorderInsets(Component component) {
-            var thickness = (int)Math.floor(stroke.getLineWidth());
-
             return new Insets(thickness, thickness, thickness, thickness);
         }
 
@@ -2297,13 +2326,16 @@ public class UILoader {
     }
 
     /**
-     * Creates a rounded line border.
+     * Creates a line border.
      *
      * @param color
      * The border color.
      *
-     * @param stroke
-     * The border stroke.
+     * @param thickness
+     * The border thickness.
+     *
+     * @param lineStyle
+     * The line style.
      *
      * @param cornerRadius
      * The corner radius.
@@ -2311,18 +2343,21 @@ public class UILoader {
      * @return
      * The border instance.
      */
-    public static Border createRoundedLineBorder(Color color, BasicStroke stroke, int cornerRadius) {
-        return createRoundedLineBorder(color, stroke, cornerRadius, new Insets(0, 0, 0, 0));
+    public static Border createLineBorder(Color color, int thickness, LineStyle lineStyle, int cornerRadius) {
+        return createLineBorder(color, thickness, lineStyle, cornerRadius, new Insets(0, 0, 0, 0));
     }
 
     /**
-     * Creates a rounded line border.
+     * Creates a line border.
      *
      * @param color
      * The border color.
      *
-     * @param stroke
-     * The border stroke.
+     * @param thickness
+     * The border thickness.
+     *
+     * @param lineStyle
+     * The line style.
      *
      * @param cornerRadius
      * The corner radius.
@@ -2333,12 +2368,12 @@ public class UILoader {
      * @return
      * The border instance.
      */
-    public static Border createRoundedLineBorder(Color color, BasicStroke stroke, int cornerRadius, Insets padding) {
-        if (color == null || stroke == null || cornerRadius < 0 || padding == null) {
+    public static Border createLineBorder(Color color, int thickness, LineStyle lineStyle, int cornerRadius, Insets padding) {
+        if (color == null || thickness < 0 || lineStyle == null || cornerRadius < 0 || padding == null) {
             throw new IllegalArgumentException();
         }
 
-        var outsideBorder = new RoundedLineBorder(color, stroke, cornerRadius);
+        var outsideBorder = new RoundedLineBorder(color, thickness, lineStyle, cornerRadius);
         var insideBorder = new EmptyBorder(padding.top, padding.left, padding.bottom, padding.right);
 
         return new CompoundBorder(outsideBorder, insideBorder);
@@ -2362,11 +2397,11 @@ public class UILoader {
                 if (components.length == 2) {
                     return new LineBorder(color, thickness);
                 } else {
-                    var dashArray = switch(components[2].trim()) {
-                        case "solid" -> null;
-                        case "dashed" -> new float[]{thickness * 2.5f, thickness * 5.0f};
-                        case "dotted" -> new float[]{0.0f, thickness * 2.5f};
-                        default -> throw new IllegalArgumentException("Invalid border style.");
+                    var lineStyle = switch(components[2].trim()) {
+                        case "solid" -> LineStyle.SOLID;
+                        case "dashed" -> LineStyle.DASHED;
+                        case "dotted" -> LineStyle.DOTTED;
+                        default -> throw new IllegalArgumentException("Invalid line style.");
                     };
 
                     int cornerRadius;
@@ -2382,10 +2417,7 @@ public class UILoader {
                         throw new IllegalArgumentException("Invalid border.");
                     }
 
-                    return new RoundedLineBorder(color, new BasicStroke(thickness,
-                        BasicStroke.CAP_ROUND,
-                        BasicStroke.JOIN_ROUND,
-                        0.0f, dashArray, 0.0f), cornerRadius);
+                    return new RoundedLineBorder(color, thickness, lineStyle, cornerRadius);
                 }
             }
         }
