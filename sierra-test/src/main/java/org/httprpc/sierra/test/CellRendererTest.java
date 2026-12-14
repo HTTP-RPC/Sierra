@@ -16,14 +16,21 @@ package org.httprpc.sierra.test;
 
 import com.formdev.flatlaf.FlatLightLaf;
 import org.httprpc.sierra.BasicListModel;
+import org.httprpc.sierra.ColumnPanel;
 import org.httprpc.sierra.Outlet;
+import org.httprpc.sierra.RowPanel;
+import org.httprpc.sierra.Spacer;
 import org.httprpc.sierra.UILoader;
 
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JList;
 import javax.swing.ListCellRenderer;
+import javax.swing.SwingConstants;
 import javax.swing.SwingUtilities;
+import javax.swing.UIManager;
+import javax.swing.border.EmptyBorder;
+import java.awt.BasicStroke;
 import java.awt.Color;
 import java.awt.Component;
 import java.awt.Dimension;
@@ -46,17 +53,45 @@ public class CellRendererTest extends JFrame implements Runnable {
         }
     }
 
-    private static class FlagCellRenderer implements ListCellRenderer<Flag> {
-        Component component;
-
-        @Outlet JLabel iconLabel = null;
-        @Outlet JLabel nameLabel = null;
-        @Outlet JLabel descriptionLabel = null;
+    private static class FlagCellRenderer extends RowPanel implements ListCellRenderer<Flag> {
+        JLabel iconLabel;
+        JLabel nameLabel;
+        JLabel descriptionLabel;
 
         FlagCellRenderer() {
-            component = UILoader.load(this, "CellRendererTest~FlagCellRenderer.xml");
+            setOpaque(true);
 
-            iconLabel.setPreferredSize(new Dimension(ICON_SIZE, ICON_SIZE));
+            setSpacing(4);
+
+            add(new ColumnPanel(), columnPanel -> {
+                columnPanel.add(new JLabel(), label -> {
+                    label.setPreferredSize(new Dimension(ICON_SIZE, ICON_SIZE));
+
+                    label.setHorizontalAlignment(SwingConstants.CENTER);
+                    label.setVerticalAlignment(SwingConstants.CENTER);
+
+                    label.setBorder(UILoader.createRoundedLineBorder(UIManager.getColor("List.selectionInactiveBackground"),
+                        new BasicStroke(1,
+                            BasicStroke.CAP_ROUND,
+                            BasicStroke.JOIN_ROUND), 4));
+
+                    iconLabel = label;
+                });
+
+                columnPanel.add(new Spacer(), 1.0);
+            });
+
+            add(new ColumnPanel(), columnPanel -> {
+                columnPanel.add(new JLabel(), label -> {
+                    label.putClientProperty("FlatLaf.styleClass", "h4");
+
+                    nameLabel = label;
+                });
+
+                columnPanel.add(new JLabel(), label -> descriptionLabel = label);
+            }, 1.0);
+
+            setBorder(new EmptyBorder(4, 4, 4, 4));
         }
 
         @Override
@@ -77,12 +112,12 @@ public class CellRendererTest extends JFrame implements Runnable {
                 foreground = list.getForeground();
             }
 
-            component.setBackground(background);
+            setBackground(background);
 
             nameLabel.setForeground(foreground);
             descriptionLabel.setForeground(foreground);
 
-            return component;
+            return this;
         }
     }
 
