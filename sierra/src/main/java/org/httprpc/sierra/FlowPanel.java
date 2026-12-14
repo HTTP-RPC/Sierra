@@ -24,7 +24,8 @@ public class FlowPanel extends LayoutPanel {
     private class FlowLayoutManager extends AbstractLayoutManager {
         @Override
         public Dimension preferredLayoutSize(Container container) {
-            var contentWidth = 0;
+            var variableWidth = 0;
+            var fixedWidth = 0;
 
             var maximumAscent = 0;
             var maximumDescent = 0;
@@ -38,13 +39,15 @@ public class FlowPanel extends LayoutPanel {
 
                 var preferredSize = component.getPreferredSize();
 
-                contentWidth += preferredSize.width;
-
                 var baseline = component.getBaseline(preferredSize.width, preferredSize.height);
 
                 if (baseline >= 0) {
+                    variableWidth += preferredSize.width;
+
                     maximumAscent = Math.max(maximumAscent, baseline);
                     maximumDescent = Math.max(maximumDescent, preferredSize.height - baseline);
+                } else {
+                    fixedWidth += preferredSize.width;
                 }
 
                 maximumHeight = Math.max(maximumHeight, preferredSize.height);
@@ -52,7 +55,7 @@ public class FlowPanel extends LayoutPanel {
 
             var insets = getInsets();
 
-            var preferredWidth = contentWidth + getSpacing() * (n - 1) + insets.left + insets.right;
+            var preferredWidth = variableWidth + fixedWidth + getSpacing() * (n - 1) + insets.left + insets.right;
             var preferredHeight = Math.max(maximumAscent + maximumDescent, maximumHeight) + insets.top + insets.bottom;
 
             return new Dimension(preferredWidth, preferredHeight);
@@ -63,7 +66,11 @@ public class FlowPanel extends LayoutPanel {
             var size = getSize();
             var insets = getInsets();
 
+            var width = Math.max(size.width - (insets.left + insets.right), 0);
             var height = Math.max(size.height - (insets.top + insets.bottom), 0);
+
+            var variableWidth = 0;
+            var fixedWidth = 0;
 
             var maximumAscent = 0;
             var maximumDescent = 0;
@@ -82,12 +89,20 @@ public class FlowPanel extends LayoutPanel {
                 var baseline = component.getBaseline(preferredSize.width, preferredSize.height);
 
                 if (baseline >= 0) {
+                    variableWidth += preferredSize.width;
+
                     maximumAscent = Math.max(maximumAscent, baseline);
                     maximumDescent = Math.max(maximumDescent, preferredSize.height - baseline);
+                } else {
+                    fixedWidth += preferredSize.width;
                 }
 
                 baselines[i] = baseline;
             }
+
+            fixedWidth += spacing * (n - 1);
+
+            var availableWidth = Math.max(width - fixedWidth, 0);
 
             var x = insets.left;
 
@@ -99,6 +114,10 @@ public class FlowPanel extends LayoutPanel {
                 var baseline = baselines[i];
 
                 if (baseline >= 0) {
+                    var ratio = (double)component.getWidth() / variableWidth;
+
+                    component.setSize((int)Math.floor(availableWidth * ratio), component.getHeight());
+
                     y += (height - (maximumAscent + maximumDescent)) / 2 + maximumAscent - baseline;
                 } else {
                     y += (height - component.getHeight()) / 2;

@@ -27,9 +27,9 @@ public class RowPanel extends BoxPanel {
             var fixedWidth = 0;
             var variableWidth = 0;
 
-            var totalWeight = 0.0;
-
             var contentHeight = 0;
+
+            var totalWeight = 0.0;
 
             var n = getComponentCount();
 
