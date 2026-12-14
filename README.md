@@ -310,8 +310,6 @@ The "weight" attribute specifies the amount of excess space in a column or row p
 
 <img src="README/border-layout.png" width="592px"/>
 
-The "alignmentX" and "alignmentY" properties are used to determine the size of an unweighted component when there is not enough space in a row or column panel. The value represents the extent to which the component will be resized, relative to other unweighted components in the container. A value of 0 (the default applied by `UILoader`) indicates that the component should not be resized.
-
 ## Column Span Values
 The "columnSpan" attribute specifies the number of columns a cell will occupy in a `TablePanel`. For example:
 

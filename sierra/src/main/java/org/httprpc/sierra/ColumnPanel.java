@@ -74,7 +74,6 @@ public class ColumnPanel extends BoxPanel {
             var height = Math.max(size.height - (insets.top + insets.bottom), 0);
 
             var fixedHeight = 0;
-            var totalAlignmentY = 0.0;
 
             var totalWeight = 0.0;
 
@@ -90,8 +89,6 @@ public class ColumnPanel extends BoxPanel {
                     component.setSize(width, component.getPreferredSize().height);
 
                     fixedHeight += component.getHeight();
-
-                    totalAlignmentY += component.getAlignmentY();
                 } else {
                     component.setSize(width, 0);
 
@@ -114,18 +111,14 @@ public class ColumnPanel extends BoxPanel {
 
                 var weight = getWeight(i);
 
-                if (Double.isNaN(weight)) {
-                    if (height < fixedHeight) {
-                        var delta = (int)Math.round((fixedHeight - height) * (component.getAlignmentY() / totalAlignmentY));
+                if (!Double.isNaN(weight)) {
+                    if (i < n - 1) {
+                        component.setSize(component.getWidth(), (int)Math.round(excessHeight * (weight / totalWeight)));
 
-                        component.setSize(new Dimension(component.getWidth(), Math.max(component.getHeight() - delta, 0)));
+                        remainingHeight -= component.getHeight();
+                    } else {
+                        component.setSize(component.getWidth(), remainingHeight);
                     }
-                } else if (i < n - 1) {
-                    component.setSize(component.getWidth(), (int)Math.round(excessHeight * (weight / totalWeight)));
-
-                    remainingHeight -= component.getHeight();
-                } else {
-                    component.setSize(component.getWidth(), remainingHeight);
                 }
 
                 component.setLocation(insets.left, y);
