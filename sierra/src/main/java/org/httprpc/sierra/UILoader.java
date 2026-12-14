@@ -2394,6 +2394,10 @@ public class UILoader {
             } else {
                 var thickness = Integer.parseInt(components[1].trim());
 
+                if (thickness < 0) {
+                    throw new IllegalArgumentException("Invalid thickness.");
+                }
+
                 if (components.length == 2) {
                     return new LineBorder(color, thickness);
                 } else {
