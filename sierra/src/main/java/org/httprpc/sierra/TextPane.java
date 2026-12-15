@@ -54,6 +54,22 @@ public class TextPane extends JComponent {
         }
 
         @Override
+        public int getBaseline(JComponent component, int width, int height) {
+            var insets = getInsets();
+
+            var font = getFont();
+            var fontRenderContext = getFontMetrics(font).getFontRenderContext();
+
+            var lineMetrics = font.getLineMetrics("", fontRenderContext);
+
+            return switch (verticalAlignment) {
+                case TOP -> insets.top + (int)Math.floor(lineMetrics.getAscent());
+                case CENTER -> -1;
+                case BOTTOM -> height - (insets.bottom + ((int)Math.floor(lineMetrics.getDescent())));
+            };
+        }
+
+        @Override
         public void paint(Graphics graphics, JComponent component) {
             paint((Graphics2D)graphics);
         }
