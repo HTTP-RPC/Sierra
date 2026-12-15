@@ -225,10 +225,10 @@ public abstract class LayoutPanel extends JPanel implements Scrollable {
         for (var i = 0; i < n; i++) {
             var component = getComponent(i);
 
-            var baseline = component.getBaseline(component.getWidth(), component.getHeight());
+            var baselineResizeBehavior = component.getBaselineResizeBehavior();
 
-            if (baseline >= 0) {
-                return component.getY() + baseline;
+            if (baselineResizeBehavior != BaselineResizeBehavior.OTHER) {
+                return component.getY() + component.getBaseline(component.getWidth(), component.getHeight());
             }
         }
 
@@ -237,6 +237,18 @@ public abstract class LayoutPanel extends JPanel implements Scrollable {
 
     @Override
     public BaselineResizeBehavior getBaselineResizeBehavior() {
-        return BaselineResizeBehavior.CONSTANT_ASCENT;
+        var n = getComponentCount();
+
+        for (var i = 0; i < n; i++) {
+            var component = getComponent(i);
+
+            var baselineResizeBehavior = component.getBaselineResizeBehavior();
+
+            if (baselineResizeBehavior != BaselineResizeBehavior.OTHER) {
+                return baselineResizeBehavior;
+            }
+        }
+
+        return BaselineResizeBehavior.OTHER;
     }
 }
