@@ -116,7 +116,7 @@ public class FlowPanel extends LayoutPanel {
                 if (baseline >= 0) {
                     var ratio = (double)component.getWidth() / variableWidth;
 
-                    component.setSize((int)Math.floor(availableWidth * ratio), component.getHeight());
+                    component.setSize(Math.min(component.getWidth(), (int)Math.floor(availableWidth * ratio)), component.getHeight());
 
                     y += (height - (maximumAscent + maximumDescent)) / 2 + maximumAscent - baseline;
                 } else {

@@ -5,12 +5,10 @@
 <scroll-pane border="none">
     <column-panel padding="8" scrollableTracksViewportWidth="true" opaque="true">
         <flow-panel padding="4" border="#c0c0c0">
-            <text-pane text="Lorem ipsum dolor sit amet" font="small.font" verticalAlignment="top" border="#c0c0c0"/>
+            <label text="Lorem ipsum dolor sit amet" font="small.font" border="#c0c0c0"/>
             <label icon="icons/flag_24dp.svg; 18"/>
-
-            <text-pane text="Consectetur adipiscing elit" font="large.font" verticalAlignment="bottom" border="#c0c0c0"/>
+            <label text="Consectetur adipiscing elit" font="large.font" border="#c0c0c0"/>
             <label icon="icons/flag_24dp.svg; 36"/>
-
             <label text="Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua" font="medium.font" border="#c0c0c0"/>
         </flow-panel>
     </column-panel>
