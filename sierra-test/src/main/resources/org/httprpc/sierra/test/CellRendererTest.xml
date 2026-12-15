@@ -4,7 +4,7 @@
 
 <column-panel padding="8" opaque="true">
     <stack-panel border="Component.borderColor, 1, solid, 4" weight="1">
-        <scroll-pane name="scrollPane" border="none">
+        <scroll-pane border="none">
             <list name="flagList" selectionMode="single-selection"/>
         </scroll-pane>
     </stack-panel>
