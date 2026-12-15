@@ -1,15 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 
-<!DOCTYPE scroll-pane SYSTEM "sierra.dtd">
+<!DOCTYPE column-panel SYSTEM "sierra.dtd">
 
-<scroll-pane border="none">
-    <column-panel padding="8" scrollableTracksViewportWidth="true" opaque="true">
-        <flow-panel padding="4" border="#c0c0c0">
-            <label text="Lorem ipsum dolor sit amet" font="small.font" border="#c0c0c0"/>
-            <label icon="icons/flag_24dp.svg; 18"/>
-            <label text="Consectetur adipiscing elit" font="large.font" border="#c0c0c0"/>
-            <label icon="icons/flag_24dp.svg; 36"/>
-            <label text="Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua" font="medium.font" border="#c0c0c0"/>
-        </flow-panel>
-    </column-panel>
-</scroll-pane>
+<column-panel padding="8" scrollableTracksViewportWidth="true" opaque="true">
+    <flow-panel padding="4" border="#c0c0c0">
+        <label text="Lorem ipsum dolor sit amet" font="small.font" border="#c0c0c0"/>
+        <label icon="icons/flag_24dp.svg; 18"/>
+        <label text="Consectetur adipiscing elit" font="large.font" border="#c0c0c0"/>
+        <label icon="icons/flag_24dp.svg; 36"/>
+        <label text="Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua" font="medium.font" border="#c0c0c0"/>
+    </flow-panel>
+</column-panel>
