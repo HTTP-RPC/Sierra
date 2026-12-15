@@ -234,4 +234,9 @@ public abstract class LayoutPanel extends JPanel implements Scrollable {
 
         return -1;
     }
+
+    @Override
+    public BaselineResizeBehavior getBaselineResizeBehavior() {
+        return BaselineResizeBehavior.CONSTANT_ASCENT;
+    }
 }

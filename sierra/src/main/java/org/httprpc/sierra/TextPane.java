@@ -17,6 +17,7 @@ package org.httprpc.sierra;
 import javax.swing.JComponent;
 import javax.swing.UIManager;
 import javax.swing.plaf.ComponentUI;
+import java.awt.Component;
 import java.awt.Dimension;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
@@ -55,18 +56,27 @@ public class TextPane extends JComponent {
 
         @Override
         public int getBaseline(JComponent component, int width, int height) {
-            var insets = getInsets();
+            if (verticalAlignment == VerticalAlignment.TOP) {
+                var insets = getInsets();
 
-            var font = getFont();
-            var fontRenderContext = getFontMetrics(font).getFontRenderContext();
+                var font = getFont();
+                var fontRenderContext = getFontMetrics(font).getFontRenderContext();
 
-            var lineMetrics = font.getLineMetrics("", fontRenderContext);
+                var lineMetrics = font.getLineMetrics("", fontRenderContext);
 
-            return switch (verticalAlignment) {
-                case TOP -> insets.top + (int)Math.floor(lineMetrics.getAscent());
-                case CENTER -> -1;
-                case BOTTOM -> height - (insets.bottom + ((int)Math.floor(lineMetrics.getDescent())));
-            };
+                return insets.top + (int)Math.floor(lineMetrics.getAscent());
+            } else {
+                return -1;
+            }
+        }
+
+        @Override
+        public Component.BaselineResizeBehavior getBaselineResizeBehavior(JComponent component) {
+            if (verticalAlignment == VerticalAlignment.TOP) {
+                return BaselineResizeBehavior.CONSTANT_ASCENT;
+            } else {
+                return BaselineResizeBehavior.OTHER;
+            }
         }
 
         @Override
