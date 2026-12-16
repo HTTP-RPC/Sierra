@@ -15,6 +15,7 @@
 package org.httprpc.sierra;
 
 import javax.swing.JLabel;
+import javax.swing.SwingConstants;
 import java.awt.Component;
 
 /**
@@ -72,6 +73,8 @@ public class FormPanel extends TablePanel {
             }
 
             label = new JLabel(textBuilder.toString());
+
+            label.setHorizontalAlignment(SwingConstants.TRAILING);
 
             if (displayedMnemonic > 0) {
                 label.setDisplayedMnemonic(displayedMnemonic);
