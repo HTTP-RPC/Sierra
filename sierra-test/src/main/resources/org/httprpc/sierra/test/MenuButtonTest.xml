@@ -3,7 +3,7 @@
 <!DOCTYPE column-panel SYSTEM "sierra.dtd">
 
 <column-panel spacing="8" padding="8" opaque="true">
-    <row-panel spacing="8">
+    <flow-panel spacing="8">
         <menu-button name="menuButton" text="showMenu">
             <menu-item name="menuItem1" text="item1"/>
             <menu-item name="menuItem2" text="item2"/>
@@ -14,7 +14,7 @@
             <check-box name="focusableCheckBox" text="focusable"/>
             <check-box name="menuEnabledCheckBox" text="menuEnabled"/>
         </column-panel>
-    </row-panel>
+    </flow-panel>
 
     <label name="selectionLabel"/>
 </column-panel>
