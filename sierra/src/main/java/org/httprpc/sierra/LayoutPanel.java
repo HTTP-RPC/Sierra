@@ -228,7 +228,11 @@ public abstract class LayoutPanel extends JPanel implements Scrollable {
             var baselineResizeBehavior = component.getBaselineResizeBehavior();
 
             if (baselineResizeBehavior != BaselineResizeBehavior.OTHER) {
-                return component.getY() + component.getBaseline(component.getWidth(), component.getHeight());
+                var baseline = component.getBaseline(component.getWidth(), component.getHeight());
+
+                if (baseline >= 0) {
+                    return component.getY() + baseline;
+                }
             }
         }
 
