@@ -76,7 +76,7 @@ columnPanel.add(textPane);
 setContentPane(columnPanel);
 ```
 
-The complete source code for this example can be found [here](sierra-test/src/main/java/org/httprpc/sierra/test/GreetingTest.java).
+The complete source code for this example can be found [here](sierra-test/src/main/java/org/httprpc/sierra/test/GreetingTest.java). For a practical example, see [Helios](https://github.com/HTTP-RPC/Helios) or the Tiingo API client discussed [later](#complete-example).
 
 Sierra is distributed via Maven Central at [org.httprpc:sierra](https://central.sonatype.com/artifact/org.httprpc/sierra/versions). Java 25 or later is required. [FlatLaf](https://www.formdev.com/flatlaf/) is recommended.
 
