@@ -50,6 +50,8 @@ public class TablePanel extends LayoutPanel {
             for (var i = 0; i < n; i++) {
                 var component = getComponent(i);
 
+                component.setSize(0, 0);
+
                 var preferredSize = component.getPreferredSize();
 
                 var columnSpan = getColumnSpan(i, columnIndex);
@@ -114,6 +116,8 @@ public class TablePanel extends LayoutPanel {
 
             for (var i = 0; i < n; i++) {
                 var component = getComponent(i);
+
+                component.setSize(0, 0);
 
                 var preferredSize = component.getPreferredSize();
 

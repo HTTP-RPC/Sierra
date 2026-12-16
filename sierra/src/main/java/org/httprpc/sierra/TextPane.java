@@ -56,27 +56,27 @@ public class TextPane extends JComponent {
 
         @Override
         public int getBaseline(JComponent component, int width, int height) {
-            if (verticalAlignment == VerticalAlignment.TOP) {
-                var insets = getInsets();
+            var insets = getInsets();
 
-                var font = getFont();
-                var fontRenderContext = getFontMetrics(font).getFontRenderContext();
+            var font = getFont();
+            var fontRenderContext = getFontMetrics(font).getFontRenderContext();
 
-                var lineMetrics = font.getLineMetrics("", fontRenderContext);
+            var lineMetrics = font.getLineMetrics("", fontRenderContext);
 
-                return insets.top + (int)Math.floor(lineMetrics.getAscent());
-            } else {
-                return -1;
-            }
+            return switch (verticalAlignment) {
+                case TOP -> insets.top + (int)Math.floor(lineMetrics.getAscent());
+                case CENTER -> -1;
+                case BOTTOM -> height - (insets.bottom + ((int)Math.floor(lineMetrics.getDescent())));
+            };
         }
 
         @Override
         public Component.BaselineResizeBehavior getBaselineResizeBehavior(JComponent component) {
-            if (verticalAlignment == VerticalAlignment.TOP) {
-                return BaselineResizeBehavior.CONSTANT_ASCENT;
-            } else {
-                return BaselineResizeBehavior.OTHER;
-            }
+            return switch (verticalAlignment) {
+                case TOP -> BaselineResizeBehavior.CONSTANT_ASCENT;
+                case CENTER -> BaselineResizeBehavior.OTHER;
+                case BOTTOM -> BaselineResizeBehavior.CONSTANT_DESCENT;
+            };
         }
 
         @Override
