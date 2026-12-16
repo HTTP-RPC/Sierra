@@ -261,7 +261,7 @@ padding="8, 16, 8, 16"
 ```
 
 ## Size and Weight Values
-The "width" and "height" attributes specify a fixed dimension for a component. They are typically used with `Spacer` instances to create "struts" between components, as an alternative to the "spacing" property provided by `ColumnPanel` and `RowPanel`:
+The "width" and "height" attributes specify a fixed dimension for a component. They are typically used with `Spacer` instances to create "struts" between components, as an alternative to the "spacing" property:
 
 ```xml
 <column-panel spacing="4" padding="8" opaque="true">
