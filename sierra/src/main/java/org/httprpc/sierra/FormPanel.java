@@ -35,7 +35,11 @@ public class FormPanel extends TablePanel {
     }
 
     @Override
-    public void add(Component component, Object constraints) {
+    protected void addImpl(Component component, Object constraints, int index) {
+        if (index != -1) {
+            throw new IllegalArgumentException();
+        }
+
         var text = (String)constraints;
 
         JLabel label;
@@ -84,18 +88,13 @@ public class FormPanel extends TablePanel {
             }
         }
 
-        super.add(label, null, -1);
+        super.addImpl(label, null, -1);
 
         var fieldPanel = new FlowPanel();
 
         fieldPanel.add(component);
 
-        super.add(fieldPanel, null, -1);
-    }
-
-    @Override
-    public void add(Component component, Object constraints, int index) {
-        throw new UnsupportedOperationException();
+        super.addImpl(fieldPanel, null, -1);
     }
 
     @Override
