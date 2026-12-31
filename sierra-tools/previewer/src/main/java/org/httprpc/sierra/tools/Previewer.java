@@ -37,6 +37,8 @@ import java.awt.GraphicsEnvironment;
 import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.KeyEvent;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
 import java.nio.file.Path;
 
 public class Previewer extends JFrame implements Runnable {
@@ -107,6 +109,13 @@ public class Previewer extends JFrame implements Runnable {
 
         setLocationRelativeTo(null);
         setVisible(true);
+
+        addWindowListener(new WindowAdapter() {
+            @Override
+            public void windowActivated(WindowEvent event) {
+                getContentPane().repaint();
+            }
+        });
 
         refresh();
     }
